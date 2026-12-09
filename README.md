@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 9 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24991755 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24991756 .
+
 ## What this is
 
 A paper (`paper/committee_hawk.pdf`, with its LaTeX source) and the programs behind its computations and its
