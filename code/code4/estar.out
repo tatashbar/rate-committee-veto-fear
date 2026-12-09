@@ -1,0 +1,4 @@
+$ python estar.py
+{'maps': 47280} min ratio lhs/rhs 1.0840959242336123
+{'maps': 38632, 'viol': 4} max over maps ceiling / bound: min 1.000 median 1.000 max 1.000
+{'chains': 300, 'maps': 9200} max ceiling/X_D: min 1.000000 max 1.000000

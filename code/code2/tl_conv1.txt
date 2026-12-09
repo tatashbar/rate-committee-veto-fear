@@ -1,0 +1,31 @@
+states [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)] thD 1.0 cost convexity 1.0
+one notch at a time
+  thH=1.5: (0, 0, 1, 1, 1, 2) hi=0.429 avg rate=0.21
+  thH=2: (0, 0, 1, 1, 1, 2) hi=0.429 avg rate=0.21; (0, 1, 1, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=3: (0, 0, 1, 1, 1, 2) hi=0.429 avg rate=0.21; (0, 1, 1, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=4: (0, 0, 2, 1, 1, 2) hi=0.429 avg rate=0.21; (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=6: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=8: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=12: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=20: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=40: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+any level, dove chairs
+  thH=1.5: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30
+  thH=2: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30; (0, 1, 1, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=3: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30; (0, 1, 1, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=4: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30; (0, 0, 2, 1, 1, 2) hi=0.429 avg rate=0.21; (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=6: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30; (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=8: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=12: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=20: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=40: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+any level, hawk chairs
+  thH=1.5: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30
+  thH=2: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30; (0, 1, 1, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=3: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30; (0, 1, 1, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=4: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30; (0, 0, 2, 1, 1, 2) hi=0.429 avg rate=0.21; (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=6: (0, 0, 0, 2, 2, 2) hi=0.300 avg rate=0.30; (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=8: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=12: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=20: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00
+  thH=40: (0, 1, 2, 0, 1, 2) hi=0.750 avg rate=0.00

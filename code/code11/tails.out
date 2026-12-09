@@ -1,0 +1,6 @@
+$ python tails.py
+Xmin lower bound at 0 (minus z^2): 32.57214964429285   X0(0)= 328.6442636126177  X1(0)= 193.43480008036954
+dove         : provably hikes on [150.95000000000005, 400]; provably cuts on [-400, -51.549999999999955]; provably refuses hikes on [-400, -51.549999999999955]; provably refuses cuts on [150.95000000000005, 400]
+hawk x=10/3  : provably hikes on [34.35000000000002, 400]; provably cuts on [-400, -54.799999999999955]; provably refuses hikes on [-400, -54.799999999999955]; provably refuses cuts on [34.35000000000002, 400]
+hawk x=100/3 : provably hikes on [32.25, 400]; provably cuts on [-400, -54.89999999999998]; provably refuses hikes on [-400, -54.89999999999998]; provably refuses cuts on [32.25, 400]
+hawk x=1e6   : provably hikes on [32.05000000000001, 400]; provably cuts on [-400, -54.89999999999998]; provably refuses hikes on [-400, -54.89999999999998]; provably refuses cuts on [32.05000000000001, 400]

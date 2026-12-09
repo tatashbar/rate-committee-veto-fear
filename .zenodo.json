@@ -1,0 +1,26 @@
+{
+  "title": "When a Tougher Hawk Means Fewer Hikes: Veto Fear in a Rate Committee with an Endogenous State",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-09",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "affiliation": "International Monetary Fund",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>A rate committee of a hawk and a dove sets the policy rate each period. A change needs both votes, so last period's rate is the status quo, and the rate moves next period's inflation. We show that a more hawkish hawk can make the committee respond less to inflation: the dove foresees that a hike will not be reversed when it wants it reversed, and refuses it. In a two-state model we classify all equilibria in closed form. When the dove's weight is below a threshold, a hawk above a hawkishness threshold leaves a single equilibrium, in which the rate never changes: from the low rate no hike is ever approved and long-run inflation jumps to its never-hike level. If the dove ruling alone would respond to inflation, both members, the hawk included, are then worse off from the low rate than if the dove decided alone. In this two-state model the collapse exists only when the vote moves the state.</p><p>In a general finite-state model we prove a sharp collapse bound, show that simple majority with an odd number of members removes the collapse while an even committee without a casting vote keeps it, and show that with a convex cost of the rate the freeze survives gradual rate moves exactly when the first step has a positive marginal cost. In a Gaussian model on the real line we prove that every equilibrium consists of finitely many hike and cut intervals and that each member's gain is affine in its own weight, and for one set of parameters we compute the cutoff equilibria for every hawk weight: one above a hawk weight of 0.894, three between 0.806 and 0.894, and one below. Along the hawkish branch a stronger hawk raises the hike threshold, toward about ten standard deviations above mean inflation at the low rate, and lowers the cut threshold.</p><p><strong>Status.</strong> Version v1.0, 9 December 2026. Not yet peer reviewed. The finite-state results and the structural results of the Gaussian model are proved; two constants of the tail bounds are evaluated numerically in floating-point arithmetic (by hand the bounds hold with weaker constants). The collapse and the welfare comparison hold under the stated conditions on the dove's weight and for the low rate as the status quo. The Gaussian results are for one set of parameters and are not calibrated to any central bank. The classification of cutoff equilibria is a floating-point computation, without interval arithmetic, with a-posteriori error bounds at its 491 mesh points for the gains at the two cutoffs only; the uniqueness of the hike threshold, the absence of cutoff pairs beyond the ends of the curve, the vote conditions away from the cutoffs and the behaviour between mesh points are computed without an error bound. That every equilibrium is a cutoff pair is shown only for hawk weights within 1.44e-5 of the dove's weight of 0.2, with one inequality checked cell by cell in floating-point arithmetic and the optimality of the one-member cutoff policy computed, not proved; for all larger hawk weights the absence of equilibria that are not cutoff pairs is a conjecture, which the paper reduces to a transversality condition. The rate is binary or on a grid, members vote sincerely between two continuations, and the paper contains no empirical work.</p><p><strong>Programs.</strong> The programs (Python 3.11.0 with NumPy 2.4.2, SciPy 1.17.1, SymPy 1.14.0 and matplotlib 3.11.0) and their saved outputs are at https://github.com/tatashbar/rate-committee-veto-fear, in the folder code/, whose README gives the command, the run time and the output file of each program and the statement it supports. The paper and its LaTeX source are in the folder paper/.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable 5.2 (Anthropic) and Astra 6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "monetary policy committees",
+    "veto",
+    "endogenous status quo",
+    "dynamic collective choice",
+    "gridlock",
+    "Markov perfect equilibrium"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "v1.0"
+}

@@ -1,0 +1,8 @@
+$ python dersum.py
+N 491 nan 0 panel changes 15
+max|s3| 7.636974830305 at -2.92  max|s2| 3.117431439141
+sign changes of s' between [(np.float64(-3.14), np.float64(-3.12)), (np.float64(-2.16), np.float64(-2.14))]
+min M3 required (monotone intervals) [(np.float64(44.3254269938497), np.float64(-3.12)), (np.float64(51.29586394389979), np.float64(-2.18)), (np.float64(106.77499401514964), np.float64(-2.14))]
+fold intervals [(np.float64(144.10879736564988), np.float64(-3.14), np.float64(-2.882175947313), np.float64(-2.793792534946)), (np.float64(79.16928761084993), np.float64(-2.16), np.float64(1.573369816654), np.float64(1.583385752217))]
+min ratio req/local|s3| 8.39766428650133
+min |Δs| overall 0.00011264382699982534 at -2.16

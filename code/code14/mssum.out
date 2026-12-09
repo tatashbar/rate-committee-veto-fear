@@ -1,0 +1,14 @@
+$ python mssum.py ms_x0.28.txt ms_x0.4.txt ms_x3.33.txt ms_x33.3.txt ms_tail.txt
+ms_x0.28.txt starts 12 multi-interval starts 10 ended 12
+   5 x ('no convergence in 60 steps', 'E0=[4.49463,1e+09] E1=[-1e+09,-1.63127]', 2)
+   4 x ('no convergence in 60 steps', 'E0=[4.49467,1e+09] E1=[-1e+09,-1.6313]', 2)
+   1 x ('no convergence in 60 steps', 'E0=[4.49465,1e+09] E1=[-1e+09,-1.63129]', 2)
+   1 x ('no convergence in 60 steps', 'E0=[4.49468,1e+09] E1=[-1e+09,-1.63131]', 2)
+   1 x ('no convergence in 60 steps', 'E0=[4.4946,1e+09] E1=[-1e+09,-1.63125]', 2)
+ms_x0.4.txt starts 12 multi-interval starts 8 ended 12
+   12 x ('fixed point', 'E0=[11.1959,1e+09] E1=[-1e+09,-4.27928]', 2)
+ms_x3.33.txt starts 12 multi-interval starts 9 ended 12
+   12 x ('fixed point', 'E0=[19.5232,1e+09] E1=[-1e+09,-7.00292]', 2)
+ms_x33.3.txt starts 12 multi-interval starts 8 ended 12
+   12 x ('fixed point', 'E0=[19.7746,1e+09] E1=[-1e+09,-7.4569]', 2)
+ms_tail.txt starts 0 multi-interval starts 0 ended 0

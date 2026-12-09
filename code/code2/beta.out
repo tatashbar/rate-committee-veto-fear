@@ -1,0 +1,6 @@
+$ python beta.py
+beta=0: formula thbar=inf; numerics: M exists up to 400.000 (whole grid)
+beta=0.1: formula thbar=47.393; numerics: M exists up to 47.076, not at 47.806
+beta=0.25: formula thbar=21.529; numerics: M exists up to 21.471, not at 21.804
+beta=0.5: formula thbar=12.907; numerics: M exists up to 12.722, not at 12.919
+beta=1.0: formula thbar=8.596; numerics: M exists up to 8.526, not at 8.658

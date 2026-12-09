@@ -1,0 +1,2 @@
+$ python gslope15.py
+N 99 min gD'(a) 0.1562843686642168 at b 1.4  min gH'(b) 0.16369974892905395 at b 2.3  sign-change counts {np.float64(1.0)} {np.float64(1.0), np.float64(2.0)}

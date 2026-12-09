@@ -1,0 +1,23 @@
+$ python mesh_summary.py
+val_all.txt: rows 510, distinct values of b 494 (values that occur twice: 16, from -2.30 to -2.00)
+  below b_inf = -7.50811771 (no cutoff equilibrium there): 3 values [-7.56, -7.54, -7.52]
+  mesh points of the curve: 491, from -7.50 to 2.30, step 0.02
+deriv.txt: rows 491; same set of b as the mesh points of the curve: True
+error bounds over the 491 mesh points of the curve (rows of roundbud.txt with b >= b_inf, the 16 double rows included: 507)
+  alpha at the cutoffs <= 1.952e-06;  gamma at the cutoffs <= 3.949e-09
+  dove gain y*alpha(a) - gamma(a) <= 1.341e-07
+  s = alpha(b)/gamma(b) <= 4.626e-06
+  hawk gain x*alpha(b) - gamma(b), own weight, theta_H <= 3: <= 1.885e-06 (427 points)
+  hawk gain x*alpha(b) - gamma(b), own weight, theta_H <= 100: <= 4.786e-05 (504 points)
+  hawk gain x*alpha(b) - gamma(b), own weight, theta_H <= 1e+09: <= 4.021e-04 (507 points)
+  first mesh point b = -7.50: theta_H = 3 gamma(b)/alpha(b) = 631.63
+../code13/final_fine.txt: rows with a check 276, b from -7.50 to -2.00, wrong votes 0 and 0
+   hawkish branch, b <= -3.14           219 rows: min margin from status quo 0 0.039020 (b = -3.16), from status quo 1 0.127300 (b = -3.16); rows with a margin below 0.025: 0
+   middle branch, -3.12 <= b <= -2.16    49 rows: min margin from status quo 0 0.026900 (b = -2.18), from status quo 1 0.106100 (b = -2.16); rows with a margin below 0.025: 0
+   dovish branch, b >= -2.14              8 rows: min margin from status quo 0 0.025110 (b = -2.00), from status quo 1 0.101300 (b = -2.02); rows with a margin below 0.025: 0
+../code14/final_dov.txt: rows with a check 231, b from -2.30 to 2.30, wrong votes 0 and 0
+   middle branch, -3.12 <= b <= -2.16     8 rows: min margin from status quo 0 0.026900 (b = -2.18), from status quo 1 0.106100 (b = -2.16); rows with a margin below 0.025: 0
+   dovish branch, b >= -2.14            223 rows: min margin from status quo 0 0.007868 (b = 1.34), from status quo 1 0.008164 (b = 2.30); rows with a margin below 0.025: 212
+lowend.txt: 15 rows with theta_H - 0.2 >= 1e-4, theta_H - 0.2 from 1.248e-04 to 1.210e-03
+  a(b) - b_d from 9.297e-08 to 8.927e-06;  (a(b) - b_d)/(theta_H - 0.2)^2 between 5.965 and 6.102
+  at theta_H - 0.2 = 1.44e-5 this ratio gives a(b) - b_d of about 1.3e-09

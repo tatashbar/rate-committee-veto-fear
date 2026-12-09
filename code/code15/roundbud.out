@@ -1,0 +1,11 @@
+$ python roundbud.py
+||Q_X round||_w <= 2.267e-12 (computed residual max 3.13e-15);  ||Q_Z round||_w <= 4.583e-15
+rounding-only: e_X 9.502e-11, e_Z 1.921e-13; max over [-60,160] rounding dα 5.029e-06 dγ 1.017e-08
+||e_X||_w <= 9.515e-11, ||e_Z||_w <= 1.924e-13
+|Δα| at a,b <= 1.952e-06; |Δγ| at a,b <= 3.949e-09
+max over [-60,160]: |Δα| <= 6.511e-06, |Δγ| <= 1.424e-08
+dove gain at a: 1.341e-07; hawk gain at b, own weight: 4.021e-04 (max x on mesh 210.5)
+|Δs| at b <= 4.626e-06  (min gamma(b) 0.4241)
+w=100/3 over [-60,160]: 2.170e-04  (margin 0.025 -> factor 115)
+hawkish fine: min |s(b_i+1)-s(b_i)| = 1.130e-04 at b=-2.16; max 2|Δs| = 1.600e-06
+dovish fine: min |s(b_i+1)-s(b_i)| = 1.130e-04 at b=-2.16; max 2|Δs| = 9.252e-06

@@ -1,0 +1,41 @@
+$ python core_symbolic.py
+identity 1: 0
+identity 2: 0
+identity 3: 0
+E1-E0 - delta*Delta: 0
+Lemma struct, tau(l) and tau(h) for the nine generic maps (difference from the closed forms must be 0):
+  ('L', 'L') 0 0
+  ('L', 'H') 0 0
+  ('L', 'S') 0 0
+  ('H', 'L') 0 0
+  ('H', 'H') 0 0
+  ('H', 'S') 0 0
+  ('S', 'L') 0 0
+  ('S', 'H') 0 0
+  ('S', 'S') 0 0
+alpha(l), alpha(h), gamma(l), gamma(h) factored, per map:
+  ('L', 'L') (delta*(kappa0 - kappa1)/(delta*kappa0 - delta*mu0 + 1), delta*(mu0 - mu1)/(delta*kappa0 - delta*mu0 + 1), 1, 1)
+  ('L', 'H') (delta*(kappa0 - kappa1)/(delta*kappa0 - delta*mu1 + 1), delta*(mu0 - mu1)/(delta*kappa0 - delta*mu1 + 1), (delta*kappa1 - delta*mu1 + 1)/(delta*kappa0 - delta*mu1 + 1), (delta*kappa0 - delta*mu0 + 1)/(delta*kappa0 - delta*mu1 + 1))
+  ('L', 'S') (delta*(delta*kappa0*mu1 - delta*kappa1*mu0 - kappa0 + kappa1)/((delta*mu1 - 1)*(delta*kappa0 - delta*mu0 + 1)), -delta*(mu0 - mu1)/((delta*mu1 - 1)*(delta*kappa0 - delta*mu0 + 1)), -(delta*kappa1 - delta*mu1 + 1)/(delta*mu1 - 1), -1/(delta*mu1 - 1))
+  ('H', 'L') (delta*(kappa0 - kappa1)/(delta*kappa1 - delta*mu0 + 1), delta*(mu0 - mu1)/(delta*kappa1 - delta*mu0 + 1), (delta*kappa0 - delta*mu0 + 1)/(delta*kappa1 - delta*mu0 + 1), (delta*kappa1 - delta*mu1 + 1)/(delta*kappa1 - delta*mu0 + 1))
+  ('H', 'H') (delta*(kappa0 - kappa1)/(delta*kappa1 - delta*mu1 + 1), delta*(mu0 - mu1)/(delta*kappa1 - delta*mu1 + 1), 1, 1)
+  ('H', 'S') (delta*(delta*kappa0*mu1 - delta*kappa1*mu0 - kappa0 + kappa1)/((delta*mu0 - 1)*(delta*kappa1 - delta*mu1 + 1)), -delta*(mu0 - mu1)/((delta*mu0 - 1)*(delta*kappa1 - delta*mu1 + 1)), -(delta*kappa0 - delta*mu0 + 1)/(delta*mu0 - 1), -1/(delta*mu0 - 1))
+  ('S', 'L') (delta*(kappa0 - kappa1)/((delta*kappa0 - delta*mu0 + 1)*(delta*kappa1 - delta + 1)), -delta*(delta*kappa0*mu1 - delta*kappa0 - delta*kappa1*mu0 + delta*kappa1 + delta*mu0 - delta*mu1 - mu0 + mu1)/((delta*kappa0 - delta*mu0 + 1)*(delta*kappa1 - delta + 1)), 1/(delta*kappa1 - delta + 1), (delta*kappa1 - delta*mu1 + 1)/(delta*kappa1 - delta + 1))
+  ('S', 'H') (delta*(kappa0 - kappa1)/((delta*kappa0 - delta + 1)*(delta*kappa1 - delta*mu1 + 1)), -delta*(delta*kappa0*mu1 - delta*kappa0 - delta*kappa1*mu0 + delta*kappa1 + delta*mu0 - delta*mu1 - mu0 + mu1)/((delta*kappa0 - delta + 1)*(delta*kappa1 - delta*mu1 + 1)), 1/(delta*kappa0 - delta + 1), (delta*kappa0 - delta*mu0 + 1)/(delta*kappa0 - delta + 1))
+  ('S', 'S') (delta*(delta*kappa0*mu1 - delta*kappa1*mu0 - kappa0 + kappa1)/((delta - 1)*(delta*kappa0 - delta*mu0 + 1)*(delta*kappa1 - delta*mu1 + 1)), delta*(delta*kappa0*mu1 - delta*kappa0 - delta*kappa1*mu0 + delta*kappa1 + delta*mu0 - delta*mu1 - mu0 + mu1)/((delta - 1)*(delta*kappa0 - delta*mu0 + 1)*(delta*kappa1 - delta*mu1 + 1)), -1/(delta - 1), -1/(delta - 1))
+welfare ratio - B_M at pi=0: 0   Z_M-X_M: 0
+welfare ratio - B_M at pi=1: 0   Z_M-X_M: 0
+1/((1-d) dx(l)) - A_F: 0   1/((1-d) dx(h)) - B_F: 0
+D_1(l)-(k0-k1)/E1: 0   D_1(h)-(m0-m1)/E1: 0
+CS A_M: 0  A_L: 0  A_F: 0
+feedback: gain from cutting at theta = ceiling: 0
+feedback: ceiling at beta=1, phi=0 minus c*A_M: 0
+figure: A_F, A_M, B_M, B_F, A_L, B_H = [2.0136528090654653, 6.017543859649122, 0.7543859649122807, 1.8031664527171587, 3.017543859649123, 1.5043859649122806]
+(M) holds: kappa_i<=mu_i: 1500 parameter draws, 6000 (x,y) cases: mismatches 0, no equilibrium 0, equilibria with a switch state 0, Lemma O strict order fails 0
+no order between kappa and mu: 1500 parameter draws, 6000 (x,y) cases: mismatches 0, no equilibrium 0, equilibria with a switch state 0, Lemma O strict order fails 0
+kappa_1 = 0: 400 parameter draws, 1600 (x,y) cases: mismatches 0, no equilibrium 0, equilibria with a switch state 0, Lemma O strict order fails 400
+tie cases 1805 mismatches 0
+[]
+weight 0.7543859649122807  loss M - loss F at (q=0,l),(q=0,h): 0.0 0.0   at (q=1,l),(q=1,h): -12.507288629737609 -11.63265306122449
+weight 0.7619298245614035  loss M - loss F at (q=0,l),(q=0,h): -0.057 -0.067   at (q=1,l),(q=1,h): -12.489361516034986 -11.615979591836735
+weight 12.035087719298245  loss M - loss F at (q=0,l),(q=0,h): -85.23488372093023 -100.18837209302326   at (q=1,l),(q=1,h): 14.3 13.3

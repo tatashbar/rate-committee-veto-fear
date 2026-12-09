@@ -1,0 +1,16 @@
+$ python fixes.py
+{'maps': 47280} min ratio lhs/rhs 1.0840959242336123
+{'maps': 38632, 'viol': 4} max over maps ceiling / bound: min 1.000 median 1.000 max 1.000
+(P) example SLHHH alpha [ 4.7285  4.9889  3.4392 -0.0381 -0.8051]
+(P) example SLHHL alpha [ 4.7285  4.9889  3.4392 -0.0382 -0.8092]
+(P) example SLHHS alpha [ 4.7285  4.9889  3.4392 -0.0382 -0.8092]
+(P) example SLHLH alpha [ 4.7285  4.9889  3.439  -0.0409 -0.8214]
+(P) example SLHLL alpha [ 4.7285  4.9889  3.439  -0.041  -0.8255]
+(P) example SLHLS alpha [ 4.7285  4.9889  3.439  -0.041  -0.8255]
+(P) example SLHSH alpha [ 4.7285  4.9889  3.439  -0.0409 -0.8214]
+(P) example SLHSL alpha [ 4.7285  4.9889  3.439  -0.041  -0.8256]
+(P) example SLHSS alpha [ 4.7285  4.9889  3.439  -0.041  -0.8256]
+margin SSL min |g| = 0.0501
+margin LSL min |g| = 0.0247
+top-rate bound cost r^1: cruder bound 4814.0, PD 6.018
+top-rate bound cost r^2: cruder bound 4814.0, PD 9.026

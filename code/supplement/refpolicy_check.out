@@ -1,0 +1,5 @@
+$ python refpolicy_check.py
+status quo 0: nodes in [-100,190]: 2325; max of V - (loss of keeping the rate forever) = -3.088123 at z = -99.958; min = -223.324
+status quo 1: nodes in [-100,190]: 2325; max of V - (loss of keeping the rate forever) = -16.261759 at z = 189.952; min = -149.167
+g* on [-100.0, -54.875]: min -27.5475, max -15.2464, sign changes 0
+g* on [150.95, 190.0]: min 39.7676, max 50.4184, sign changes 0

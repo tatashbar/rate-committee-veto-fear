@@ -1,0 +1,281 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anesi and Seidmann(2015)]{as2015}
+Vincent Anesi and Daniel~J. Seidmann.
+\newblock Bargaining in standing committees with an endogenous default.
+\newblock \emph{Review of Economic Studies}, 82\penalty0 (3):\penalty0
+  825--867, 2015.
+
+\bibitem[Atkinson(1997)]{atkinson1997}
+Kendall~E. Atkinson.
+\newblock \emph{The Numerical Solution of Integral Equations of the Second
+  Kind}.
+\newblock Cambridge University Press, Cambridge, 1997.
+
+\bibitem[Austen-Smith et~al.(2019)Austen-Smith, Dziuda, Harstad, and Loeper]{adhl2019}
+David Austen-Smith, Wioletta Dziuda, B{\aa}rd Harstad, and Antoine Loeper.
+\newblock Gridlock and inefficient policy instruments.
+\newblock \emph{Theoretical Economics}, 14\penalty0 (4):\penalty0 1483--1534,
+  2019.
+\newblock \doi{10.3982/TE3329}.
+
+\bibitem[Azzimonti(2011)]{azzimonti2011}
+Marina Azzimonti.
+\newblock Barriers to investment in polarized societies.
+\newblock \emph{American Economic Review}, 101\penalty0 (5):\penalty0
+  2182--2204, 2011.
+\newblock \doi{10.1257/aer.101.5.2182}.
+
+\bibitem[Baron(1996)]{baron1996}
+David~P. Baron.
+\newblock A dynamic theory of collective goods programs.
+\newblock \emph{American Political Science Review}, 90\penalty0 (2):\penalty0
+  316--330, 1996.
+
+\bibitem[Battaglini and Coate(2008)]{bc2008}
+Marco Battaglini and Stephen Coate.
+\newblock A dynamic theory of public spending, taxation, and debt.
+\newblock \emph{American Economic Review}, 98\penalty0 (1):\penalty0 201--236,
+  2008.
+
+\bibitem[Battaglini et~al.(2012)Battaglini, Nunnari, and Palfrey]{bnp2012}
+Marco Battaglini, Salvatore Nunnari, and Thomas~R. Palfrey.
+\newblock Legislative bargaining and the dynamics of public investment.
+\newblock \emph{American Political Science Review}, 106\penalty0 (2):\penalty0
+  407--429, 2012.
+\newblock \doi{10.1017/S0003055412000160}.
+
+\bibitem[Blackwell(1965)]{blackwell1965}
+David Blackwell.
+\newblock Discounted dynamic programming.
+\newblock \emph{Annals of Mathematical Statistics}, 36\penalty0 (1):\penalty0
+  226--235, 1965.
+
+\bibitem[Blinder(2004)]{blinder2004}
+Alan~S. Blinder.
+\newblock \emph{The Quiet Revolution: Central Banking Goes Modern}.
+\newblock Yale University Press, New Haven, CT, 2004.
+
+\bibitem[Blinder and Morgan(2005)]{bm2005}
+Alan~S. Blinder and John Morgan.
+\newblock Are two heads better than one? {M}onetary policy by committee.
+\newblock \emph{Journal of Money, Credit and Banking}, 37\penalty0
+  (5):\penalty0 789--811, 2005.
+
+\bibitem[Bowen et~al.(2014)Bowen, Chen, and Eraslan]{bce2014}
+T.~Renee Bowen, Ying Chen, and H{\"u}lya Eraslan.
+\newblock Mandatory versus discretionary spending: The status quo effect.
+\newblock \emph{American Economic Review}, 104\penalty0 (10):\penalty0
+  2941--2974, 2014.
+
+\bibitem[Bowen et~al.(2017)Bowen, Chen, Eraslan, and Z{\'a}pal]{bcez2017}
+T.~Renee Bowen, Ying Chen, H{\"u}lya Eraslan, and Jan Z{\'a}pal.
+\newblock Efficiency of flexible budgetary institutions.
+\newblock \emph{Journal of Economic Theory}, 167:\penalty0 148--176, 2017.
+\newblock \doi{10.1016/j.jet.2016.10.007}.
+
+\bibitem[Brainard(1967)]{brainard1967}
+William~C. Brainard.
+\newblock Uncertainty and the effectiveness of policy.
+\newblock \emph{American Economic Review}, 57\penalty0 (2):\penalty0 411--425,
+  1967.
+
+\bibitem[Chappell et~al.(2005)Chappell, McGregor, and Vermilyea]{cmv2005}
+Henry~W. Chappell, Rob~Roy McGregor, and Todd~A. Vermilyea.
+\newblock \emph{Committee Decisions on Monetary Policy: Evidence from
+  Historical Records of the {Federal Open Market Committee}}.
+\newblock MIT Press, Cambridge, MA, 2005.
+
+\bibitem[Dal~B{\'o}(2006)]{dalbo2006}
+Ernesto Dal~B{\'o}.
+\newblock Committees with supermajority voting yield commitment with
+  flexibility.
+\newblock \emph{Journal of Public Economics}, 90\penalty0 (4--5):\penalty0
+  573--599, 2006.
+\newblock \doi{10.1016/j.jpubeco.2005.05.001}.
+
+\bibitem[Diermeier and Fong(2011)]{df2011}
+Daniel Diermeier and Pohan Fong.
+\newblock Legislative bargaining with reconsideration.
+\newblock \emph{Quarterly Journal of Economics}, 126\penalty0 (2):\penalty0
+  947--985, 2011.
+
+\bibitem[Dixit et~al.(2000)Dixit, Grossman, and Gul]{dgg2000}
+Avinash Dixit, Gene~M. Grossman, and Faruk Gul.
+\newblock The dynamics of political compromise.
+\newblock \emph{Journal of Political Economy}, 108\penalty0 (3):\penalty0
+  531--568, 2000.
+
+\bibitem[Duggan and Kalandrakis(2012)]{dk2012}
+John Duggan and Tasos Kalandrakis.
+\newblock Dynamic legislative policy making.
+\newblock \emph{Journal of Economic Theory}, 147\penalty0 (5):\penalty0
+  1653--1688, 2012.
+
+\bibitem[Dziuda and Loeper(2016)]{dl2016}
+Wioletta Dziuda and Antoine Loeper.
+\newblock Dynamic collective choice with endogenous status quo.
+\newblock \emph{Journal of Political Economy}, 124\penalty0 (4):\penalty0
+  1148--1186, 2016.
+
+\bibitem[Dziuda and Loeper(2018)]{dl2018}
+Wioletta Dziuda and Antoine Loeper.
+\newblock Dynamic pivotal politics.
+\newblock \emph{American Political Science Review}, 112\penalty0 (3):\penalty0
+  580--601, 2018.
+
+\bibitem[Eijffinger et~al.(2018)Eijffinger, Mahieu, and Raes]{emr2018}
+Sylvester Eijffinger, Ronald Mahieu, and Louis Raes.
+\newblock Inferring hawks and doves from voting records.
+\newblock \emph{European Journal of Political Economy}, 51:\penalty0 107--120,
+  2018.
+\newblock \doi{10.1016/j.ejpoleco.2017.03.004}.
+
+\bibitem[Faust(1996)]{faust1996}
+Jon Faust.
+\newblock Whom can we trust to run the {Fed}? {T}heoretical support for the
+  founders' views.
+\newblock \emph{Journal of Monetary Economics}, 37\penalty0 (2--3):\penalty0
+  267--283, 1996.
+\newblock \doi{10.1016/0304-3932(96)01254-8}.
+
+\bibitem[Gerlach-Kristen(2006)]{gk2006}
+Petra Gerlach-Kristen.
+\newblock Monetary policy committees and interest rate setting.
+\newblock \emph{European Economic Review}, 50\penalty0 (2):\penalty0 487--507,
+  2006.
+
+\bibitem[Hern{\'a}ndez-Lerma and Lasserre(1999)]{hll1999}
+On{\'e}simo Hern{\'a}ndez-Lerma and Jean~B. Lasserre.
+\newblock \emph{Further Topics on Discrete-Time {Markov} Control Processes}.
+\newblock Springer, New York, 1999.
+
+\bibitem[Higham(2002)]{higham2002}
+Nicholas~J. Higham.
+\newblock \emph{Accuracy and Stability of Numerical Algorithms}.
+\newblock SIAM, Philadelphia, 2nd edition, 2002.
+
+\bibitem[Kakade and Langford(2002)]{kl2002}
+Sham Kakade and John Langford.
+\newblock Approximately optimal approximate reinforcement learning.
+\newblock In \emph{Proceedings of the Nineteenth International Conference on
+  Machine Learning}, pages 267--274, 2002.
+
+\bibitem[Kalandrakis(2004)]{kalandrakis2004}
+Anastassios Kalandrakis.
+\newblock A three-player dynamic majoritarian bargaining game.
+\newblock \emph{Journal of Economic Theory}, 116\penalty0 (2):\penalty0
+  294--322, 2004.
+
+\bibitem[Karlin(1968)]{karlin1968}
+Samuel Karlin.
+\newblock \emph{Total Positivity}, volume~I.
+\newblock Stanford University Press, Stanford, CA, 1968.
+
+\bibitem[Krehbiel(1998)]{krehbiel1998}
+Keith Krehbiel.
+\newblock \emph{Pivotal Politics: A Theory of {U.S.} Lawmaking}.
+\newblock University of Chicago Press, Chicago, 1998.
+
+\bibitem[Montoro(2007)]{montoro2007}
+Carlos Montoro.
+\newblock Monetary policy committees and interest rate smoothing.
+\newblock CEP Discussion Paper 780, Centre for Economic Performance, London
+  School of Economics, 2007.
+
+\bibitem[Nunnari(2021)]{nunnari2021}
+Salvatore Nunnari.
+\newblock Dynamic legislative bargaining with veto power: Theory and
+  experiments.
+\newblock \emph{Games and Economic Behavior}, 126:\penalty0 186--230, 2021.
+
+\bibitem[Piguillem and Riboni(2015)]{piguillemriboni2015}
+Facundo Piguillem and Alessandro Riboni.
+\newblock Spending-biased legislators: Discipline through disagreement.
+\newblock \emph{Quarterly Journal of Economics}, 130\penalty0 (2):\penalty0
+  901--949, 2015.
+\newblock \doi{10.1093/qje/qjv011}.
+
+\bibitem[Puterman(2005)]{puterman2005}
+Martin~L. Puterman.
+\newblock \emph{Markov Decision Processes: Discrete Stochastic Dynamic
+  Programming}.
+\newblock Wiley, Hoboken, NJ, 2005.
+
+\bibitem[Riboni(2010)]{riboni2010}
+Alessandro Riboni.
+\newblock Committees as substitutes for commitment.
+\newblock \emph{International Economic Review}, 51\penalty0 (1):\penalty0
+  213--236, 2010.
+
+\bibitem[Riboni and Ruge-Murcia(2008)]{rrm2008}
+Alessandro Riboni and Francisco~J. Ruge-Murcia.
+\newblock The dynamic (in)efficiency of monetary policy by committee.
+\newblock \emph{Journal of Money, Credit and Banking}, 40\penalty0
+  (5):\penalty0 1001--1032, 2008.
+
+\bibitem[Riboni and Ruge-Murcia(2010)]{rrm2010}
+Alessandro Riboni and Francisco~J. Ruge-Murcia.
+\newblock Monetary policy by committee: Consensus, chairman dominance, or
+  simple majority?
+\newblock \emph{Quarterly Journal of Economics}, 125\penalty0 (1):\penalty0
+  363--416, 2010.
+
+\bibitem[Rogoff(1985)]{rogoff1985}
+Kenneth Rogoff.
+\newblock The optimal degree of commitment to an intermediate monetary target.
+\newblock \emph{Quarterly Journal of Economics}, 100\penalty0 (4):\penalty0
+  1169--1189, 1985.
+
+\bibitem[Romer and Rosenthal(1978)]{rr1978}
+Thomas Romer and Howard Rosenthal.
+\newblock Political resource allocation, controlled agendas, and the status
+  quo.
+\newblock \emph{Public Choice}, 33\penalty0 (4):\penalty0 27--43, 1978.
+
+\bibitem[Sibert(2003)]{sibert2003}
+Anne Sibert.
+\newblock Monetary policy committees: Individual and collective reputations.
+\newblock \emph{Review of Economic Studies}, 70\penalty0 (3):\penalty0
+  649--665, 2003.
+
+\bibitem[Strulovici(2010)]{strulovici2010}
+Bruno Strulovici.
+\newblock Learning while voting: Determinants of collective experimentation.
+\newblock \emph{Econometrica}, 78\penalty0 (3):\penalty0 933--971, 2010.
+\newblock \doi{10.3982/ECTA8011}.
+
+\bibitem[Topkis(1998)]{topkis1998}
+Donald~M. Topkis.
+\newblock \emph{Supermodularity and Complementarity}.
+\newblock Princeton University Press, Princeton, NJ, 1998.
+
+\bibitem[Trefethen(2019)]{trefethen2019}
+Lloyd~N. Trefethen.
+\newblock \emph{Approximation Theory and Approximation Practice}.
+\newblock SIAM, Philadelphia, extended edition, 2019.
+
+\bibitem[Tsebelis(2002)]{tsebelis2002}
+George Tsebelis.
+\newblock \emph{Veto Players: How Political Institutions Work}.
+\newblock Princeton University Press, Princeton, NJ, 2002.
+
+\bibitem[Wessels(1977)]{wessels1977}
+Jaap Wessels.
+\newblock Markov programming by successive approximations with respect to
+  weighted supremum norms.
+\newblock \emph{Journal of Mathematical Analysis and Applications}, 58\penalty0
+  (2):\penalty0 326--335, 1977.
+
+\bibitem[Woodford(2003)]{woodford2003}
+Michael Woodford.
+\newblock Optimal interest-rate smoothing.
+\newblock \emph{Review of Economic Studies}, 70\penalty0 (4):\penalty0
+  861--886, 2003.
+
+\end{thebibliography}

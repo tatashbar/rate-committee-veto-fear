@@ -1,0 +1,14 @@
+$ python cstat.py
+Q = delta*k*s_h - delta*k*s_l - delta*rho*s_l + s_l
+A_M d/d rho : {-1}    -1/s_l
+A_M d/d delta : {-1}    -1/(delta**2*s_l)
+A_L d/d rho : {-1}    -1/s_l
+A_L d/d delta : {-1}    -1/(delta**2*s_l)
+A_F d/d rho : {-1}    (2*delta**2*k*rho*s_h - 2*delta**2*k*rho*s_l + delta**2*k*s_h**2 - 2*delta**2*k*s_h*s_l + delta**2*k*s_l**2 - delta**2*rho**2*s_l - 2*delta*k*s_h + 2*delta*k*s_l + 2*delta*rho*s_l - s_l)/(delta*k*s_h - delta*k*s_l - delta*rho*s_l + s_l)**2
+A_F d/d delta : {-1}    (2*delta**2*k*rho*s_h - 2*delta**2*k*rho*s_l + delta**2*k*s_h**2 - 2*delta**2*k*s_h*s_l + delta**2*k*s_l**2 - delta**2*rho**2*s_l - 2*delta*k*s_h + 2*delta*k*s_l + 2*delta*rho*s_l - s_l)/(delta**2*(delta*k*s_h - delta*k*s_l - delta*rho*s_l + s_l)**2)
+B_M d/d rho : {-1}    -1/s_h
+B_M d/d delta : {-1}    -1/(delta**2*s_h)
+B_H d/d rho : {-1}    -1/s_h
+B_H d/d delta : {-1}    -1/(delta**2*s_h)
+B_F d/d rho : {-1}    (2*delta**2*k*rho*s_h - 2*delta**2*k*rho*s_l + delta**2*k*s_h**2 - 2*delta**2*k*s_h*s_l + delta**2*k*s_l**2 - delta**2*rho**2*s_l - 2*delta**2*rho*s_h + 2*delta**2*rho*s_l - delta**2*s_h**2 + 2*delta**2*s_h*s_l - delta**2*s_l**2 - 2*delta*k*s_h + 2*delta*k*s_l + 2*delta*rho*s_h + delta*s_h**2 - 2*delta*s_h*s_l + 2*delta*s_h + delta*s_l**2 - 2*delta*s_l - 2*s_h + s_l)/(delta*k*s_h - delta*k*s_l - delta*rho*s_l - delta*s_h + delta*s_l + s_h)**2
+B_F d/d delta : {1, -1}    (2*delta**2*k*rho*s_h - 2*delta**2*k*rho*s_l + delta**2*k*s_h**2 - 2*delta**2*k*s_h*s_l + delta**2*k*s_l**2 + delta**2*rho**2*s_h - 2*delta**2*rho**2*s_l + delta**2*rho*s_h**2 - 2*delta**2*rho*s_h*s_l - 2*delta**2*rho*s_h + delta**2*rho*s_l**2 + 2*delta**2*rho*s_l - delta**2*s_h**2 + 2*delta**2*s_h*s_l - delta**2*s_l**2 - 2*delta*k*s_h + 2*delta*k*s_l + 2*delta*rho*s_l + 2*delta*s_h - 2*delta*s_l - s_h)/(delta**2*(delta*k*s_h - delta*k*s_l - delta*rho*s_l - delta*s_h + delta*s_l + s_h)**2)

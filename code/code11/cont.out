@@ -1,0 +1,10 @@
+$ python cont.py
+panel 1.0,10: c* = -7.508118
+panel 0.5,12: c* = -7.508118
+panel 0.25,12: c* = -7.508118
+A=135.209464 B=18.271549 p_inf=19.964948; margin B(1-d rho)=4.092827
+t=0.000: p_K = 19.79276; q=0.00618, (1-d)m=-0.001634; max G below p_K-0.01 (coarse mesh) = -0.2214
+t=0.024: p_K = 19.78442; q=0.00649, (1-d)m=-0.001634; max G below p_K-0.01 (coarse mesh) = -0.2212
+t=0.080: p_K = 19.76353; q=0.00725, (1-d)m=-0.001635; max G below p_K-0.01 (coarse mesh) = -0.2209
+t=0.244: p_K = 19.68918; q=0.00997, (1-d)m=-0.001635; max G below p_K-0.01 (coarse mesh) = -0.2200
+t=0.800: p_K = 19.22745; q=0.02684, (1-d)m=-0.001640; max G below p_K-0.01 (coarse mesh) = -0.2156

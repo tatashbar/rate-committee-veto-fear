@@ -1,0 +1,41 @@
+$ python checks.py
+Unanimity / H dictator / D dictator, thD=1, start (h,L)
+thH=    1: U: M hi=0.300 rateH=0.300 | HD: M hi=0.300 rateH=0.300 | DD: M hi=0.300 rateH=0.300
+thH=  1.5: U: M hi=0.300 rateH=0.300 | HD: M hi=0.300 rateH=0.300 | DD: M hi=0.300 rateH=0.300
+thH=    2: U: M hi=0.300 rateH=0.300 | HD: M hi=0.300 rateH=0.300 | DD: M hi=0.300 rateH=0.300
+thH=  2.5: U: F hi=0.750 rateH=0.000; M hi=0.300 rateH=0.300 | HD: M hi=0.300 rateH=0.300 | DD: M hi=0.300 rateH=0.300
+thH=    3: U: F hi=0.750 rateH=0.000; M hi=0.300 rateH=0.300 | HD: M hi=0.300 rateH=0.300 | DD: M hi=0.300 rateH=0.300
+thH=    4: U: F hi=0.750 rateH=0.000; M hi=0.300 rateH=0.300 | HD: M hi=0.300 rateH=0.300 | DD: M hi=0.300 rateH=0.300
+thH=    5: U: F hi=0.750 rateH=0.000; M hi=0.300 rateH=0.300 | HD: M hi=0.300 rateH=0.300 | DD: M hi=0.300 rateH=0.300
+thH=    6: U: F hi=0.750 rateH=0.000; M hi=0.300 rateH=0.300 | HD: M hi=0.300 rateH=0.300 | DD: M hi=0.300 rateH=0.300
+thH=    8: U: F hi=0.750 rateH=0.000 | HD: H hi=0.177 rateH=1.000 | DD: M hi=0.300 rateH=0.300
+thH=   12: U: F hi=0.750 rateH=0.000 | HD: H hi=0.177 rateH=1.000 | DD: M hi=0.300 rateH=0.300
+thH=   20: U: F hi=0.750 rateH=0.000 | HD: H hi=0.177 rateH=1.000 | DD: M hi=0.300 rateH=0.300
+
+Exogenous state (beta=0) with contemporaneous benefit phi=0.5:
+thD=0.5 thH=1: L hi=0.750 rateH=0.000
+thD=0.5 thH=2: L hi=0.750 rateH=0.000
+thD=0.5 thH=4: F hi=0.750 rateH=0.000
+thD=0.5 thH=8: F hi=0.750 rateH=0.000
+thD=0.5 thH=16: F hi=0.750 rateH=0.000
+thD=0.5 thH=32: F hi=0.750 rateH=0.000
+thD=1 thH=1: L hi=0.750 rateH=0.000
+thD=1 thH=2: L hi=0.750 rateH=0.000
+thD=1 thH=4: F hi=0.750 rateH=0.000
+thD=1 thH=8: F hi=0.750 rateH=0.000
+thD=1 thH=16: F hi=0.750 rateH=0.000
+thD=1 thH=32: F hi=0.750 rateH=0.000
+thD=2 thH=2: (0, 1, 1, 1) hi=0.750 rateH=0.395
+thD=2 thH=4: F hi=0.750 rateH=0.000; M hi=0.750 rateH=0.750
+thD=2 thH=8: F hi=0.750 rateH=0.000; M hi=0.750 rateH=0.750
+thD=2 thH=16: F hi=0.750 rateH=0.000; M hi=0.750 rateH=0.750
+thD=2 thH=32: F hi=0.750 rateH=0.000; M hi=0.750 rateH=0.750
+
+Three members D=0.8, M varies, H=20: majority(2) and unanimity(3)
+thM=0.8: maj: M hi=0.300 rateH=0.300 | unan: F hi=0.750 rateH=0.000
+thM=1.5: maj: M hi=0.300 rateH=0.300 | unan: F hi=0.750 rateH=0.000
+thM=2: maj: M hi=0.300 rateH=0.300 | unan: F hi=0.750 rateH=0.000
+thM=3: maj: M hi=0.300 rateH=0.300 | unan: F hi=0.750 rateH=0.000
+thM=5: maj: M hi=0.300 rateH=0.300 | unan: F hi=0.750 rateH=0.000
+thM=10: maj: H hi=0.177 rateH=1.000 | unan: F hi=0.750 rateH=0.000
+thM=20: maj: H hi=0.177 rateH=1.000 | unan: F hi=0.750 rateH=0.000

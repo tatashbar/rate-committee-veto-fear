@@ -1,0 +1,878 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={When a Tougher Hawk Means Fewer Hikes: Veto Fear in a Rate Committee with an Endogenous State},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.25}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dx}{\Delta x}
+
+\title{When a Tougher Hawk Means Fewer Hikes:\\ Veto Fear in a Rate Committee with an Endogenous State}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 9 December 2026}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+A rate committee of a hawk and a dove sets the policy rate each period. A change needs both votes, so last period's rate is the status quo, and the rate moves next period's inflation. We show that a more hawkish hawk can make policy less hawkish. The mechanism is mutual veto fear that runs through the state: the hawk will not agree to a cut, because inflation may then build while the dove blocks the re-hike; anticipating this, the dove will not agree to a hike, because the hike would be close to permanent. In a two-state model we classify every equilibrium in closed form. When the dove's weight is below a threshold of its own, a hawk above a hawkishness threshold leaves a single equilibrium, in which the rate never changes: from the low rate no hike is ever approved and long-run inflation jumps to its never-hike level. If the dove ruling alone would respond to inflation, both members, the hawk included, are then worse off from the low rate than if the dove decided alone. In this two-state model the collapse exists only when the vote moves the state. In a general finite-state model we prove a sharp collapse bound, show that simple majority with an odd number of members removes the collapse while an even committee without a casting vote keeps it, and show that with a convex cost of the rate it survives gradual rate moves exactly when the first step has a positive marginal cost. In a Gaussian model with quadratic loss on the real line, every equilibrium's hike and cut sets are finite unions of intervals, and for one set of parameters we compute the cutoff equilibria for every hawk weight, in floating-point arithmetic with a-posteriori error bounds at the mesh points of the computation: one above a hawk weight of $0.894$, three on $(0.806, 0.894)$ and one below. Along the hawkish branch a stronger hawk raises the hike threshold, toward about ten standard deviations above mean inflation at the low rate, and lowers the cut threshold. That \emph{every} equilibrium is a cutoff pair we can show only in a tiny neighbourhood of a homogeneous committee, hawk weights in $(0.2, 0.2+1.44\times10^{-5}]$ against a dove weight of $0.2$, and there with one inequality checked numerically and the optimality of the one-member cutoff policy computed, not proved. For all larger hawk weights the absence of equilibria that are not cutoff pairs remains a conjecture, which we reduce to a transversality condition.
+\end{abstract}
+
+\noindent\textbf{Keywords:} monetary policy committees; veto; endogenous status quo; dynamic collective choice; gridlock; Markov perfect equilibrium.
+
+\noindent\textbf{JEL codes:} D71, D72, E52, E58, C73.
+
+\section{Introduction}
+
+Appointing a more hawkish member to a rate committee looks like a way to get tighter policy. This paper gives a reason to doubt that. When a change in the rate needs the consent of members on both sides and the rate affects the inflation that the committee will face next, a tougher hawk can produce fewer hikes and higher inflation.
+
+The logic is a two-step veto fear. Suppose rates are high and inflation is low. A cut would be efficient now, but once rates are low, inflation may rise, and then the dove can block the hike that would bring it back. A sufficiently hawkish hawk therefore refuses to cut. The dove, in turn, faces a hike today knowing that the hawk will refuse to cut it later. The hike is then close to permanent, and a permanent hike is worth less to the dove than a temporary one. So the dove refuses to hike. Each member's veto is a response to the other's anticipated veto, and the more hawkish the hawk, the more of the state space falls under both.
+
+We study this in three models of increasing generality, all with two members, a binary rate and unanimity to change.
+
+\paragraph{A two-state core (Section~\ref{sec:core}).} Inflation is low or high, and a hike lowers the chance of high inflation next period. We classify every Markov perfect equilibrium in closed form (Theorem~\ref{thm:classify}). The equilibrium set is described by six thresholds. Above the hawk threshold $A_M$, with a dove below $B_F$, the only equilibrium is frozen: the rate never changes. From a low rate no hike is ever approved, and long-run inflation jumps up to its never-hike level (Corollary~\ref{cor:paradox}). If in addition the dove's weight is at least $B_M$, so that the dove ruling alone plays the responsive policy, then from the low rate both members prefer the outcome of the dove ruling alone, the hawk strictly (Theorem~\ref{thm:welfare}), so the hawk would gain from giving up its veto. With a dove at or above $B_F$ (and below $A_M$) the outcome is different: above $A_M$ the committee hikes at the first high inflation and never cuts. The collapse needs the vote to move the state: in our two-state model with an exogenous state, more hawkishness never destroys the responsive equilibrium (Proposition~\ref{prop:feedback}). This is a property of our model, not of exogenous states in general: in \hyperlink{cite.dl2016}{Dziuda and Loeper} (\hyperlink{cite.dl2016}{2016}), where the state is exogenous, sufficiently patient players can be locked in complete gridlock.
+
+\paragraph{General finite-state results (Sections~\ref{sec:general} and \ref{sec:extensions}).} With $K$ inflation states, linearity of values in the members' weights reduces every equilibrium condition to a state-by-state comparison with one number per state (Theorem~\ref{thm:A}). A performance-difference argument gives the collapse bound $X_D = 1/(\delta\min D_1)$: no equilibrium with a hawk above $X_D$ ever approves a cut. The bound is attained when the minimizer of $D_1$ is unique, and it reduces to $A_M$ in the core (Theorem~\ref{thm:Estar}). With $N$ members and a $k$-of-$N$ rule, the committee is equivalent to unanimity between two order statistics (Theorem~\ref{thm:M}). So odd committees under simple majority behave like the median member and cannot freeze, even committees without a casting vote can, and a chair's casting vote removes the freeze. With a grid of rates and a convex cost, the freeze survives refinement of the grid exactly when the marginal cost of the first step above zero is positive (Theorem~\ref{thm:G}).
+
+\paragraph{A Gaussian model on the real line (Section~\ref{sec:gauss}).} Inflation follows an AR(1) whose intercept the rate shifts, and members have quadratic loss. Here the frozen outcome cannot occur: some hike is always approved (Corollary~\ref{cor:T1}). The backfire takes a different form. Every equilibrium's hike and cut sets are finite unions of intervals (Theorem~\ref{thm:S}), and because each member's gain is affine in its own weight (Lemma~\ref{lem:R}), the dove's hike condition is the same for every hawk weight, so the cutoff equilibria for all hawk weights are found together; in our computations they lie on a single curve. A floating-point computation of that curve, with a-posteriori error bounds at its mesh points (Proposition~\ref{prop:CE}), finds one cutoff equilibrium for hawk weights above $0.894$, three on $(0.806, 0.894)$, and one below, with the dove fixed at $0.2$. Along the hawkish branch the hike threshold rises with the hawk's weight, from $11.2$ at a hawk weight of $1.2$ to a limit of $19.79$, about ten stationary standard deviations above mean inflation at the low rate (Figure~\ref{fig:cutoffs}). A stronger hawk gets hikes only in the far tail.
+
+\paragraph{What we prove and what we do not.} The finite-state results and the structural results on the real line are theorems; the two constants of the tail bounds (Lemma~\ref{lem:T}) are evaluated numerically. Proposition~\ref{prop:CE} is a computation: the integral equations are solved on the real line, not on a grid, and at each mesh point of the curve the error in the gains at the two cutoffs is bounded a posteriori, but the arithmetic is floating point. Four parts of the classification are computed on meshes without an error bound: that the hike threshold is unique for each cut threshold, that there are no cutoff pairs beyond the two ends of the curve, the vote conditions away from the cutoffs, and monotonicity between mesh points. It classifies \emph{cutoff} equilibria only. For a nearly homogeneous committee, hawk weights in $(0.2, 0.2+1.44\times 10^{-5}]$, we show that \emph{every} equilibrium is a cutoff pair (Theorem~\ref{thm:H}); the argument is analytic up to one inequality on the one-member gain and its slope, which we check cell by cell in floating-point arithmetic, and it uses that the cutoff policy computed for a single member with the dove's weight is that member's optimum, which is computed, not proved. That range is a tiny neighbourhood of the one-member problem and does not reach the range $(0.806, 0.894)$ with three cutoff equilibria or the hawkish branch beyond it; inside that neighbourhood the backfire is of second order in $\theta_H-\theta_D$ in our computations. For larger hawk weights, the absence of equilibria with several hike or cut intervals is a conjecture (Conjecture~\ref{conj:multi}). We reduce it to a transversality condition on the members' gains (Proposition~\ref{prop:TR}) and show that a simpler route, single crossing of the next-period gain, fails.
+
+\section{Related literature}\label{sec:lit}
+
+\paragraph{Dynamic collective choice with an endogenous status quo.} The closest work is \hyperlink{cite.dl2016}{Dziuda and Loeper} (\hyperlink{cite.dl2016}{2016}). In their model two players choose between two policies, the policy chosen today becomes tomorrow's default, and preferences move with an exogenous state; they abstract from any effect of the policy on future states. Each player fears that a change she approves will not be reversed when she wants it reversed, so both vote as if their preferences were more polarized than they are. This polarization grows when either player becomes more extreme and when players become more patient; it can make the policy unresponsive to the state altogether, and more polarized equilibria are Pareto worse. \hyperlink{cite.dl2018}{Dziuda and Loeper} (\hyperlink{cite.dl2018}{2018}) extend the analysis to larger bodies, in which the voting rule determines two pivotal members. In monetary policy, \hyperlink{cite.rrm2010}{Riboni and Ruge-Murcia} (\hyperlink{cite.rrm2010}{2010}, Section~V.B) solve a two-period version of their committee model in which the rate affects future inflation and members are forward looking: a dovish member may then refuse a hike because the new default may not be reversed, and the range of inaction widens. Our model shares the endogenous default and the fear of reversal. What differs is that the rate moves next period's inflation over an infinite horizon, the comparative static is in one member's weight, and the result concerns outcomes: a stronger hawk makes the dove treat a hike as close to permanent, so hikes become rarer. In our two-state model this collapse exists exactly when the vote moves the state (Proposition~\ref{prop:feedback}), and the welfare loss takes a specific form: the more extreme member prefers that the \emph{other} member decide alone. We did not find an earlier statement of these results. Related work on bargaining with an endogenous default includes \hyperlink{cite.baron1996}{Baron} (\hyperlink{cite.baron1996}{1996}), \hyperlink{cite.kalandrakis2004}{Kalandrakis} (\hyperlink{cite.kalandrakis2004}{2004}), \hyperlink{cite.dk2012}{Duggan and Kalandrakis} (\hyperlink{cite.dk2012}{2012}), \hyperlink{cite.df2011}{Diermeier and Fong} (\hyperlink{cite.df2011}{2011}), \hyperlink{cite.bce2014}{Bowen et~al.} (\hyperlink{cite.bce2014}{2014}), \hyperlink{cite.bcez2017}{Bowen et~al.} (\hyperlink{cite.bcez2017}{2017}), \hyperlink{cite.nunnari2021}{Nunnari} (\hyperlink{cite.nunnari2021}{2021}) with a veto player and \hyperlink{cite.as2015}{Anesi and Seidmann} (\hyperlink{cite.as2015}{2015}) under quota rules that include unanimity. \hyperlink{cite.dgg2000}{Dixit et~al.} (\hyperlink{cite.dgg2000}{2000}) and \hyperlink{cite.bc2008}{Battaglini and Coate} (\hyperlink{cite.bc2008}{2008}) study dynamic political compromise and fiscal policy with a persistent distribution of political power and with public debt as a state. \hyperlink{cite.bnp2012}{Battaglini et~al.} (\hyperlink{cite.bnp2012}{2012}) and \hyperlink{cite.azzimonti2011}{Azzimonti} (\hyperlink{cite.azzimonti2011}{2011}) study collective choice in which the decision moves a payoff-relevant state. \hyperlink{cite.adhl2019}{Austen-Smith et~al.} (\hyperlink{cite.adhl2019}{2019}) derive other consequences of the fear that a policy cannot be reversed; in \hyperlink{cite.piguillemriboni2015}{Piguillem and Riboni} (\hyperlink{cite.piguillemriboni2015}{2015}) disagreement under an endogenous status quo restrains legislators with a common spending bias; and in \hyperlink{cite.strulovici2010}{Strulovici} (\hyperlink{cite.strulovici2010}{2010}) the fear of being held to a policy by a future majority reduces collective experimentation. Most of these papers focus on the division of surplus or on public goods with continuous policy.
+
+\paragraph{Monetary policy by committee.} \hyperlink{cite.rrm2008}{Riboni and Ruge-Murcia} (\hyperlink{cite.rrm2008}{2008}, \hyperlink{cite.rrm2010}{2010}) model committee decisions with a status quo default and compare consensus, chairman dominance and simple majority. In \hyperlink{cite.rrm2008}{Riboni and Ruge-Murcia} (\hyperlink{cite.rrm2008}{2008}) members' preferred rates move with an exogenous shock; in \hyperlink{cite.rrm2010}{Riboni and Ruge-Murcia} (\hyperlink{cite.rrm2010}{2010}) the rate moves inflation, members are myopic in the baseline, and forward-looking members in a two-period extension widen the range of inaction. Both find inertia, not a collapse of responsiveness. \hyperlink{cite.riboni2010}{Riboni} (\hyperlink{cite.riboni2010}{2010}) studies an infinite-horizon committee without shocks, in which the endogenous default lets the committee come closer to the commitment outcome than a single policymaker. \hyperlink{cite.dalbo2006}{Dal~B{\'o}} (\hyperlink{cite.dalbo2006}{2006}) shows that a supermajority committee with a status quo can act like Rogoff's conservative central banker. Empirical, experimental and institutional work on committees includes \hyperlink{cite.blinder2004}{Blinder} (\hyperlink{cite.blinder2004}{2004}), \hyperlink{cite.bm2005}{Blinder and Morgan} (\hyperlink{cite.bm2005}{2005}), \hyperlink{cite.cmv2005}{Chappell et~al.} (\hyperlink{cite.cmv2005}{2005}) and \hyperlink{cite.emr2018}{Eijffinger et~al.} (\hyperlink{cite.emr2018}{2018}); \hyperlink{cite.faust1996}{Faust} (\hyperlink{cite.faust1996}{1996}) and \hyperlink{cite.sibert2003}{Sibert} (\hyperlink{cite.sibert2003}{2003}) study the design of committees and the reputations of their members. The idea that a more conservative central banker improves outcomes goes back to \hyperlink{cite.rogoff1985}{Rogoff} (\hyperlink{cite.rogoff1985}{1985}); our result is a committee counterpart in which more conservatism in one member can backfire. Our gradualism result relates to explanations of interest-rate smoothing by uncertainty about the effect of policy (\hyperlink{cite.brainard1967}{Brainard}, \hyperlink{cite.brainard1967}{1967}), by the gains from history dependence under commitment (\hyperlink{cite.woodford2003}{Woodford}, \hyperlink{cite.woodford2003}{2003}), by the aggregation of members' information in a committee (\hyperlink{cite.gk2006}{Gerlach-Kristen}, \hyperlink{cite.gk2006}{2006}) and by bargaining with the previous rate as default (\hyperlink{cite.montoro2007}{Montoro}, \hyperlink{cite.montoro2007}{2007}); in our model smoothing comes from the fear that a move will not be reversed.
+
+\paragraph{Veto players.} The pivotal-politics and veto-player literatures (\hyperlink{cite.krehbiel1998}{Krehbiel}, \hyperlink{cite.krehbiel1998}{1998}; \hyperlink{cite.tsebelis2002}{Tsebelis}, \hyperlink{cite.tsebelis2002}{2002}) explain gridlock by the distance between pivotal members, and \hyperlink{cite.rr1978}{Romer and Rosenthal} (\hyperlink{cite.rr1978}{1978}) show how the reversion point shapes the power of an agenda setter. \hyperlink{cite.dl2018}{Dziuda and Loeper} (\hyperlink{cite.dl2018}{2018}) carry the pivotal logic to dynamic choice with an endogenous status quo and an exogenous state: the voting rule determines two pivotal members whose agreement is needed for a change. Theorem~\ref{thm:M} gives the version for a rate committee whose decision moves the state: under a $k$-of-$N$ rule the two pivotal members are order statistics of the weights, and the freeze survives whenever they differ enough.
+
+\paragraph{Tools.} We use the theory of discounted Markov decision processes (\hyperlink{cite.blackwell1965}{Blackwell}, \hyperlink{cite.blackwell1965}{1965}; \hyperlink{cite.puterman2005}{Puterman}, \hyperlink{cite.puterman2005}{2005}), weighted-norm methods for unbounded costs (\hyperlink{cite.wessels1977}{Wessels}, \hyperlink{cite.wessels1977}{1977}; \hyperlink{cite.hll1999}{Hern{\'a}ndez-Lerma and Lasserre}, \hyperlink{cite.hll1999}{1999}), the performance-difference identity (\hyperlink{cite.kl2002}{Kakade and Langford}, \hyperlink{cite.kl2002}{2002}), monotone comparative statics (\hyperlink{cite.topkis1998}{Topkis}, \hyperlink{cite.topkis1998}{1998}), total positivity (\hyperlink{cite.karlin1968}{Karlin}, \hyperlink{cite.karlin1968}{1968}), and, for the computations, Nyström methods (\hyperlink{cite.atkinson1997}{Atkinson}, \hyperlink{cite.atkinson1997}{1997}), Gauss--Legendre and Chebyshev error bounds (\hyperlink{cite.trefethen2019}{Trefethen}, \hyperlink{cite.trefethen2019}{2019}) and floating-point error analysis (\hyperlink{cite.higham2002}{Higham}, \hyperlink{cite.higham2002}{2002}).
+
+\section{The model}\label{sec:model}
+
+\paragraph{Timing and payoffs.} Inflation $\pi_t$ lies in a state space $\Pi$, which is finite in Sections~\ref{sec:core}--\ref{sec:extensions} and $\R$ in Section~\ref{sec:gauss}. The rate is $i_t \in \{0,1\}$ (low, high). At the start of period $t$ the committee observes $(q_t,\pi_t)$, where the status quo $q_t = i_{t-1}$ is last period's rate. The two members, a hawk $H$ and a dove $D$, vote on changing the rate; the rate becomes $1-q_t$ if both vote yes and stays at $q_t$ otherwise. Member $j$ then has flow loss $\theta_j h(\pi_t) + c\, i_t$ with $c>0$ and $\theta_H > \theta_D > 0$, and next inflation is drawn from $P_{i_t}(\pi_t, \cdot)$. The discount factor is $\delta \in (0,1)$. We write $x = \theta_H/c$ and $y = \theta_D/c$, so $x>y$.
+
+\paragraph{Equilibrium.} We study stationary Markov perfect equilibria with stage-undominated voting: each member votes for the option with the lower continuation loss, and ties go to change. An equilibrium is described by an outcome map $O$ that gives the rate chosen at each $(q,\pi)$. At each $\pi$ the outcome is one of: $L$ (low from both status quos), $H$ (high from both), $S$ (keep the status quo) or $X$ (switch from both).
+
+\paragraph{Primitives for the finite model.} With $\Pi = \{1,\dots,K\}$ ordered, we use three conditions:
+\begin{enumerate}[label=(\Alph*),leftmargin=2.2em]
+\item[(M)] each $P_i(\pi,\cdot)$ is stochastically increasing in $\pi$;
+\item[(D)] a hike lowers next inflation: $P_1(\pi,\cdot) \le_{st} P_0(\pi,\cdot)$, with $P_1(\pi,\cdot)\neq P_0(\pi,\cdot)$ at every $\pi$;
+\item[(H)] the harm $h$ is strictly increasing.
+\end{enumerate}
+
+\section{Linearity and the state-by-state conditions}\label{sec:linear}
+
+For an outcome map $O$, let $X^O(q,\pi)$ be the discounted harm $\E\sum_t \delta^t h(\pi_t)$ and $Z^O(q,\pi)$ the discounted count of high-rate periods $\E\sum_t\delta^t i_t$ along the $O$-path. Neither depends on the member.
+
+\begin{lemma}[Linearity]\label{lem:lin}
+For every map $O$, member $j$'s loss is $c\,(w_j X^O + Z^O)$ with $w_j = \theta_j/c$. Let $W_j(\pi,i)$ be member $j$'s loss when the rate $i$ is set at $\pi$ and $O$ is followed from the next period on. The gain from the high rate at $\pi$, $g_j(\pi) = W_j(\pi,0)-W_j(\pi,1)$, is
+\[
+g_j(\pi) = c\,\bigl(w_j\,\alpha^O(\pi) - \gamma^O(\pi)\bigr),\quad
+\alpha^O = \delta[P_0X^O(0,\cdot) - P_1X^O(1,\cdot)],
+\]
+\[
+\gamma^O = 1 + \delta[P_1Z^O(1,\cdot) - P_0Z^O(0,\cdot)],
+\]
+and does not depend on the current status quo.
+\end{lemma}
+\noindent Here $\alpha^O(\pi)$ is the drop in discounted harm from setting the high rate once at $\pi$ and then following $O$. The proof is immediate: under a fixed map the state process is the same for both members and the flow loss is linear in the weight.
+
+\begin{lemma}[Three actions]\label{lem:three}
+A switch at $\pi$ from both status quos needs $g_H(\pi) = g_D(\pi) = 0$, hence $(x-y)\alpha^O(\pi) = 0$ and $\alpha^O(\pi) = \gamma^O(\pi) = 0$. We call the parameters \emph{generic} if $\alpha^O(\pi)\neq0$ for every map $O$ and every state $\pi$. For generic parameters every state's outcome is $L$, $H$ or $S$.
+\end{lemma}
+
+Write $\tau^O(\pi) = \gamma^O(\pi)/\alpha^O(\pi)$.
+
+\begin{theorem}[State-by-state conditions]\label{thm:A}
+For generic parameters, $O$ is an equilibrium if and only if at every $\pi$:
+\begin{itemize}[leftmargin=1.5em]
+\item if $\alpha^O(\pi)>0$: $y \ge \tau$ at an $H$ state, $x\le \tau$ at an $L$ state, and $y<\tau<x$ at an $S$ state;
+\item if $\alpha^O(\pi)<0$: $x\le\tau$ at an $H$ state, $y\ge\tau$ at an $L$ state, and $y<\tau<x$ at an $S$ state (the hawk now binds the hike and the dove the cut).
+\end{itemize}
+In particular the hawkishness ceiling $\bar x^O$ of $O$ is the smallest $\tau^O(\pi)$ over the $L$ states with $\alpha^O(\pi)>0$ and the $H$ states with $\alpha^O(\pi)<0$, one linear solve per map.
+\end{theorem}
+\begin{proof}
+With $\alpha>0$, the member who wants the high rate more is the hawk. A hike needs both, so the dove binds; a cut needs both, so the hawk binds; a stay needs a refusal in each direction. Apply Lemma~\ref{lem:lin}. With $\alpha<0$ the gain falls with the weight, so the hawk binds the hike and the dove the cut, and dividing by $\alpha$ reverses the inequalities.
+\end{proof}
+
+\section{The two-state core}\label{sec:core}
+
+Let $\Pi = \{l, h\}$ with harm $0$ in state $l$ and $1$ in state $h$, $P_i(l, h) = \kappa_i$ and $P_i(h,h) = \mu_i$. A hike lowers the chance of high inflation in both states, $\kappa_1 < \kappa_0$ and $\mu_1 < \mu_0$, and is more effective at high inflation: $\Delta := (\mu_0-\mu_1) - (\kappa_0 - \kappa_1) > 0$. Let $E_i = 1-\delta(\mu_i-\kappa_i)$, $G_i = 1-\delta\mu_i$ and $Q = \kappa_0G_1 - \kappa_1G_0 > 0$. The six thresholds, in units of $c$, are
+\[
+\begin{array}{lll}
+A_M = \dfrac{E_1}{\delta(\kappa_0-\kappa_1)}, & A_L = \dfrac{E_0}{\delta(\kappa_0-\kappa_1)}, & A_F = \dfrac{E_0E_1}{\delta Q},\\[2ex]
+B_M = \dfrac{E_0}{\delta(\mu_0-\mu_1)}, & B_H = \dfrac{E_1}{\delta(\mu_0-\mu_1)}, & B_F = \dfrac{E_0E_1}{\delta Q + \delta(1-\delta)\Delta}.
+\end{array}
+\]
+
+\begin{lemma}[Ordering]\label{lem:O}
+$B_F < A_F \le A_L < A_M$, with $A_F<A_L$ when $\kappa_1>0$ and $A_F=A_L$ when $\kappa_1=0$; $B_M < B_H < A_M$; $B_M < A_L$; $B_H < A_L$; $B_H < A_F$; $B_M<B_F$.
+\end{lemma}
+\begin{proof}
+$E_0<E_1$ is $\Delta>0$. The identities $Q - E_1(\kappa_0-\kappa_1) = \delta\kappa_1\Delta\ge0$, $E_0(\mu_0-\mu_1) - E_1(\kappa_0-\kappa_1) = \Delta(1-\delta(\mu_0-\kappa_1))>0$, $E_0(\mu_0-\mu_1) - Q = \Delta(1-\delta\mu_0)>0$ and $E_1(\mu_0-\mu_1) - Q-(1-\delta)\Delta = \delta\Delta(1-\mu_1)>0$ give $A_F\le A_L$, $B_H<A_L$, $B_H<A_F$ and $B_M<B_F$ in turn; $B_F < A_F$ and $B_M<B_H$, $B_H<A_M$ follow from $\Delta > 0$ and $\mu_0-\mu_1 > \kappa_0-\kappa_1$.
+\end{proof}
+
+\begin{lemma}[Structure]\label{lem:struct}
+In the core $\alpha^O > 0$ at both states for every map without a switch state. The threshold at $l$ depends only on the action at $h$, and conversely: $\tau(l) = A_L, A_M, A_F$ when the action at $h$ is $L$, $H$, $S$, and $\tau(h) = B_M, B_H, B_F$ when the action at $l$ is $L$, $H$, $S$.
+\end{lemma}
+\noindent The proof is a direct computation of the two-state values, which we reproduce symbolically (\texttt{core\_symbolic.py}).
+
+\begin{theorem}[Classification]\label{thm:classify}
+For generic parameters and $x>y$, writing maps as (action at $l$, action at $h$), the equilibria of the core are exactly:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+map & name & condition\\
+\midrule
+$(L,L)$ & always low & $x \le B_M$\\
+$(H,H)$ & always high & $y \ge A_M$\\
+$(L,H)$ & responsive $M$ & $B_M \le y$ and $x\le A_M$\\
+$(S,S)$ & frozen $F$ & $y < B_F$ and $x>A_F$\\
+$(S,H)$ & once high, always high & $B_F \le y < A_M < x$\\
+$(L,S)$ & never hike & $y < B_M < x \le A_F$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maps $(H,L)$, $(S,L)$ and $(H,S)$ are never equilibria, and the seven maps with a switch state are equilibria only for non-generic parameters.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:A} with the thresholds of Lemma~\ref{lem:struct}. The three excluded maps need, respectively, $A_L \le y < x\le B_H$, $A_L<x\le B_F$ and $A_F\le y<B_H<x$, each impossible by Lemma~\ref{lem:O}. Double switches are Lemma~\ref{lem:three}.
+\end{proof}
+\noindent We checked the theorem against direct enumeration of all sixteen outcome maps in exact rational arithmetic on 1,772 random parameter draws; the predicted and enumerated sets agreed every time, and an equilibrium always existed.
+
+\begin{corollary}[Collapse and the hawk paradox]\label{cor:paradox}
+If $y<B_F$ and $x>A_M$, the unique equilibrium is $F$. If $B_M\le y< B_F$ and $A_F < x \le A_M$, the equilibria are exactly $M$ and $F$; for $x\le A_F$ only $M$. Starting from the low rate, the long-run share of high inflation is $\kappa_0/(1-\mu_1+\kappa_0)$ under $M$ and $\kappa_0/(1-\mu_0+\kappa_0)$ under $F$. So if $B_M\le y<B_F$ and the committee plays $M$ while it is an equilibrium, then as $x$ crosses $A_M$ the share jumps up to its never-hike level and the probability that a hike is ever approved drops from one to zero. Under hawk dictatorship the share is weakly decreasing in $x$; under dove dictatorship it does not depend on $x$.
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_core.pdf}
+\caption{The hawk paradox in the two-state core, from the low rate. Parameters $\delta=0.95$, $\kappa=(0.3,0.15)$, $\mu=(0.9,0.3)$, $c=1$, $\theta_D=1$, so $cA_F = 2.01$, $cA_M = 6.02$, $cB_M = 0.75$ and $cB_F = 1.80$. Below $cA_M$ the hawk ruling alone plays $M$, so its line coincides with the committee's responsive branch; above $cA_M$ it hikes always. The committee's only equilibrium above $cA_M$ is frozen.}\label{fig:core}
+\end{figure}
+
+\begin{lemma}[One member]\label{lem:G}
+With a single decision maker ($x=y$) no $S$ state can occur. Its optimal policies are $(L,L)$ for $y\le B_M$, $M$ for $B_M\le y\le A_M$ and $(H,H)$ for $y\ge A_M$ (at $y=B_M$ and $y=A_M$ the member is indifferent at one state).
+\end{lemma}
+
+\begin{theorem}[Welfare]\label{thm:welfare}
+In the core, for every member with $\theta_j> cB_M$ and every state with status quo $0$, the loss under $M$ is strictly lower than under $F$; for $\theta_j=cB_M$ the two losses are equal. More generally, in any finite model, at every state $(0,\pi)$ at which the dove ruling alone would eventually hike, the hawk strictly prefers the dove's policy to $F$ and the dove weakly prefers it, strictly unless never hiking is also optimal for the dove from that state.
+\end{theorem}
+\begin{proof}
+In the core, $Z^M(\pi)/(X_0(\pi) - X^M(\pi)) = B_M$ at both states, where $X^M$ and $Z^M$ are the discounted harm and the discounted number of high-rate periods under $M$ (the two coincide, because $M$ sets the high rate exactly at high inflation) and $X_0$ is the discounted harm under the low rate forever; so $M$ beats low-forever iff $\theta_j > cB_M$. In general, the dove's policy $\sigma_D$ is optimal in its own MDP, so $\theta_D(X_0 - X^{\sigma_D}) - cZ^{\sigma_D} \ge 0$ pointwise, with $X^{\sigma_D}$ and $Z^{\sigma_D}$ the discounted harm and the discounted number of high-rate periods under $\sigma_D$. Where $Z^{\sigma_D}>0$ this forces $X_0 - X^{\sigma_D} > 0$, and $\theta_H>\theta_D$ makes the hawk's gain $\theta_H(X_0-X^{\sigma_D}) - cZ^{\sigma_D}$ strictly positive.
+\end{proof}
+\noindent Combined with Corollary~\ref{cor:paradox}: above the collapse, with $B_M\le y<B_F$ and starting from the low rate, the committee's unique equilibrium is Pareto dominated by dove dictatorship, whose outcome is $M$ (for $y=B_M$ the dove is indifferent). From the high rate the comparison fails for the hawk: $F$ then keeps the high rate forever, which a hawk with $x>A_M$ prefers to $M$ by Lemma~\ref{lem:G}. So from the low rate the hawk would gain from giving up its veto. \hyperlink{cite.dl2016}{Dziuda and Loeper} (\hyperlink{cite.dl2016}{2016}) show that partisans can lose from gridlock; here the more extreme member loses relative to the \emph{other} member ruling alone, and the loss arrives through a discontinuity in the hawk's weight.
+
+\paragraph{The collapse needs feedback.} Let $\beta\in[0,1]$ scale how much the vote moves the state, replacing $\kappa_1,\mu_1$ by $\kappa_0 + \beta(\kappa_1-\kappa_0)$ and $m_\beta = \mu_0+\beta(\mu_1-\mu_0)$, and let the hike also lower the current flow harm by a share $\varphi\in[0,1)$.
+
+\begin{proposition}[Feedback]\label{prop:feedback}
+$M$ requires $\theta_H\le \bar\theta_H(\beta,\varphi)$ with
+\[
+\bar\theta_H(\beta,\varphi) = \frac{c}{1-\varphi}\left[\frac{1-\delta(m_\beta-\kappa_0)}{\delta\beta(\kappa_0-\kappa_1)}-1\right]\ (\beta>0),\qquad \bar\theta_H(0,\varphi) = +\infty.
+\]
+For $\beta>0$ the ceiling is finite and strictly decreasing in $\beta$.
+\end{proposition}
+\begin{proof}
+Under $M$ the value depends only on $\pi$, with a high-inflation count whose difference across states is $1/(1-\delta(m_\beta-\kappa_0))$. At $(l,1)$ the hawk saves $c$ by cutting and loses $\delta\beta(\kappa_0-\kappa_1)(\theta_H(1-\varphi)+c)$ times that difference. Rearranging gives the ceiling. Since $1-\delta(m_\beta-\kappa_0) = 1-\delta(\mu_0-\kappa_0) + \delta\beta(\mu_0-\mu_1)$, the bracket is $(1-\delta(\mu_0-\kappa_0))/(\delta\beta(\kappa_0-\kappa_1))$ plus a constant, decreasing in $\beta$.
+\end{proof}
+\noindent With an exogenous state ($\beta=0$), more hawkishness never destroys the responsive equilibrium, and inflation cannot respond to it. The paradox is a property of policy that moves the state.
+
+\begin{proposition}[Persistence and patience]\label{prop:CS}
+Write $s_l = \kappa_0-\kappa_1$, $s_h = \mu_0-\mu_1$ and $\varrho = \mu_1-\kappa_1$, the persistence of high inflation. Then $A_M = (1/\delta-\varrho)/s_l$, $A_L = (1/\delta-\varrho-\Delta)/s_l$ and $A_F = (1/\delta-\varrho-\Delta)/(s_l+\delta\kappa_1\Delta/(1-\delta\varrho))$ all strictly fall with $\varrho$ and with $\delta$, holding $s_l$, $\Delta$ and $\kappa_1$ fixed.
+\end{proposition}
+\noindent More persistent inflation and a more patient committee make the paradox bite at lower hawkishness, because the harm a cut locks in lasts longer. The proof writes $A_F = (E_0/\delta)(E_1/Q)$ with $Q = s_lE_1 + \delta\kappa_1\Delta$ and notes that $\delta/(1-\delta\varrho)$ rises in both arguments.
+
+\section{General finite-state results}\label{sec:general}
+
+\subsection{The sharp collapse bound}
+
+Let $X_r = (I-\delta P_r)^{-1}h$ be discounted harm under the constant rate $r$, $\dx = X_0 - X_1$, and
+\[
+D_1(\pi) = (P_0-P_1)(\pi,\cdot)\,X_1,
+\]
+the harm saved by one more period of the high rate at $\pi$ when the rate is high forever after. Under (M), (D) and (H), $X_1$ is strictly increasing and $D_1>0$.
+
+\begin{lemma}[Hiking always is harm-minimal]\label{lem:Hmin}
+Under (M) and (D) and for nondecreasing $h$ (in particular under (H)), the constant high rate minimizes discounted harm from every state over all policies.
+\end{lemma}
+\begin{proof}
+If $\mathrm{law}(\pi^A_t)\le_{st}\mathrm{law}(\pi^B_t)$ for the always-hike path $A$ and any other path $B$, then by (M) and (D) the same holds at $t+1$. So $\E h(\pi^A_t)\le\E h(\pi^B_t)$ in every period, because $h$ is nondecreasing.
+\end{proof}
+
+\begin{lemma}[Performance difference]\label{lem:PD}
+For any map $O$, any harm $h$ and any state $s = (q,\pi)$,
+\[
+X^O(s) - X_1(\pi) = \delta\,\Lambda_{D_1}(s),\qquad \frac{1}{1-\delta} - Z^O(s) = \Lambda_1(s),
+\]
+where $\Lambda_f(s) = \E^O\bigl[\sum_t \delta^t f(\pi_t) 1\{i_t = 0\}\bigr]$ sums $f$ over the low-rate periods of the $O$-path, with $f = D_1$ and $f=1$.
+\end{lemma}
+\begin{proof}
+The performance-difference identity (\hyperlink{cite.kl2002}{Kakade and Langford}, \hyperlink{cite.kl2002}{2002}) against the always-hike policy, with $\mathcal{Q}_1(\pi,i) = h(\pi) + \delta P_i(\pi,\cdot) X_1$, $\mathcal{Q}_1(\pi,1) = X_1(\pi)$ and $\mathcal{Q}_1(\pi,0) - X_1(\pi) = \delta D_1(\pi)$; likewise for the rate count.
+\end{proof}
+
+\begin{theorem}[The hawk's budget]\label{thm:PD}
+For any chain, any harm and generic parameters, every equilibrium $O$ satisfies, at every $\pi$,
+\[
+x\,\delta \Lambda_{D_1}(1,\pi) \le \Lambda_1(1,\pi).
+\]
+\end{theorem}
+\begin{proof}
+At every $L$ state both members weakly prefer the cut, so in the hawk's problem restricted to $O$'s actions off the $L$ states, $O$ is optimal. From status quo $1$, hiking at the $L$ states gives the always-hike policy, which is therefore no better for the hawk: $xX^O(1,\pi) + Z^O(1,\pi)\le xX_1(\pi) + 1/(1-\delta)$. Substitute Lemma~\ref{lem:PD}.
+\end{proof}
+
+\begin{theorem}[Sharp collapse]\label{thm:Estar}
+Suppose $D_1>0$ everywhere, let the parameters be generic and let $X_D = 1/(\delta\min_\pi D_1(\pi))$.
+\begin{enumerate}[leftmargin=1.8em]
+\item Every equilibrium with an $L$ state has $x\le X_D$.
+\item For any state $\ell$, the map ``$L$ at $\ell$, $H$ elsewhere'' has hawk ceiling exactly $1/(\delta D_1(\ell))$ at $\ell$. If $\ell$ is the unique minimizer of $D_1$, this map is an equilibrium for $x=X_D$ and every $y<X_D$ close enough to $X_D$. The bound is then attained: $X_D$ is the largest hawk weight at which some equilibrium has an $L$ state.
+\item Let $y_F = 1/((1-\delta)\max\dx)$ and $x_F = 1/((1-\delta)\min\dx)$. Then $x_F\le X_D$, and if $y<y_F$ and $x>X_D$, the frozen map $F$ is the unique equilibrium.
+\end{enumerate}
+In the core, $D_1(l) = (\kappa_0-\kappa_1)/E_1$, so $X_D = A_M$: Theorem~\ref{thm:Estar} is the $K$-state version of the collapse line.
+\end{theorem}
+\begin{proof}
+(1) From an $L$ state $\ell$ with status quo $1$ the first period is low-rate, so $\Lambda_1(1,\ell)\ge 1$ and $\Lambda_{D_1}\ge \min D_1\cdot \Lambda_1$; apply Theorem~\ref{thm:PD}. (2) Under that map the low-rate periods are the visits to $\ell$, so Lemma~\ref{lem:PD} gives $\alpha^O(\pi) = \delta D_1(\pi)+\delta D_1(\ell)(\gamma^O(\pi)-1)$ at every $\pi$, and $\gamma^O(\ell)>0$: with $N(\pi)\le N(\ell)$ the discounted number of visits to $\ell$ from $\pi$, Lemma~\ref{lem:PD} gives $\gamma^O(\ell) = N(\ell)-\delta P_1(\ell,\cdot)N\ge(1-\delta)N(\ell)$. At $\ell$ this is $\alpha^O(\ell) = \delta D_1(\ell)\,\gamma^O(\ell)$, so both members accept the cut iff $x\le1/(\delta D_1(\ell))$. At $\pi\neq\ell$ the gain of a member with weight $w$ is $c\,[w\delta(D_1(\pi)-D_1(\ell)) - (1-w\delta D_1(\ell))\gamma^O(\pi)]$, which is positive for $w$ in a left neighbourhood of $X_D$ when $\ell$ is the unique minimizer. (3) $\dx = \delta(I-\delta P_0)^{-1}D_1$ and $(1-\delta)(I-\delta P_0)^{-1}$ is stochastic, so $(1-\delta)\dx\ge\delta\min D_1$. The frozen map is an equilibrium iff $y<y_F$ and $x>x_F$, because under $F$ every change is permanent (Theorem~\ref{thm:C} below). If $O$ has no $L$ state and $y<y_F$, Lemma~\ref{lem:noD} gives $O = F$.
+\end{proof}
+
+\begin{theorem}[Frozen map]\label{thm:C}
+If $\dx>0$, $F$ is an equilibrium iff $y<y_F$ and $x>x_F$.
+\end{theorem}
+
+\begin{lemma}[No hike without a cut]\label{lem:noD}
+If $O$ never sets $L$ and $y<y_F$, then $O = F$.
+\end{lemma}
+\begin{proof}
+Let $\Phi_D(\pi)<0$ be the dove's gain from a permanent hike relative to low forever. Refusing a hike at $\pi$ means the low rate until the hitting time $\nu\ge1$ of the $H$ states, then high forever, so $g_D(\pi) = \Phi_D(\pi) - \E_\pi[\delta^\nu\Phi_D(\pi_\nu)]$. At the $H$ state minimizing $\Phi_D$ this is at most $\Phi_D(1-\E\delta^\nu)<0$, a contradiction.
+\end{proof}
+
+The bound needs no monotonicity once $D_1>0$, and it is sharp when the minimizer of $D_1$ is unique. We checked part 1 in floating-point arithmetic on 38,632 maps over 400 monotone chains and on 9,200 maps over 300 arbitrary chains with $D_1>0$. No hawk ceiling exceeded $X_D$ by more than rounding error: the largest relative excess is $2.1\times10^{-7}$, at four maps of one chain in which $\min D_1 = 1.2\times10^{-8}$ and $X_D$ is about $8.9\times10^{7}$. In each of the 300 arbitrary chains the largest hawk ceiling equalled $X_D$.
+
+\begin{proposition}[Patience]\label{prop:P1}
+Under (M), (D) and (H), $X_D$ is strictly decreasing in $\delta$.
+\end{proposition}
+\begin{proof}
+$\delta D_1(\pi) = \sum_{t\ge0}\delta^{t+1}(P_0-P_1)(\pi,\cdot)P_1^th$, every coefficient is nonnegative by (M) and (D), and the first is positive by (H).
+\end{proof}
+
+\paragraph{Losses with an interior target.} With quadratic loss around a target, $D_1$ is negative on a deflation region $N$, where one more period of tight policy pushes inflation further below target. Theorem~\ref{thm:PD} still holds and gives the sharp ceiling $1/(\delta\min_R D_1)$ on $R = \{D_1>0\}$ for every cut whose low-rate continuation stays in $R$. Stronger statements, such as ``above that ceiling the committee cuts only in $N$'', fail on general chains: we found strict counterexamples that satisfy (M), (D), a one-step condition on the hike's size and positivity of $\dx$. Section~\ref{sec:gauss} treats the quadratic case directly.
+
+\subsection{Veto bounds}
+
+The veto is the one deviation a member can always enforce. This gives two inequalities that hold for every equilibrium.
+
+\begin{lemma}[Restricted optimality]\label{lem:DP}
+Fix an equilibrium and member $j$. Let $\mathcal A_j(q,\pi)$ be the outcomes $j$ can enforce: the status quo always, and the change only where the other member votes for it. Then $j$'s equilibrium loss is the value of $j$'s MDP restricted to $\mathcal A_j$, with the other member's votes fixed. In particular, keeping the status quo forever is feasible, so
+\[
+w_jX^O(q,\pi) + Z^O(q,\pi) \le w_jX_q(\pi) + \frac{q}{1-\delta}.\tag{V}
+\]
+\end{lemma}
+\begin{proof}
+Stage-undominated voting makes the equilibrium outcome attain the minimum over $\mathcal A_j$ at each state, so $j$'s equilibrium loss $V_j$ solves the restricted Bellman equation, whose unique bounded fixed point is the optimum over all policies (\hyperlink{cite.blackwell1965}{Blackwell}, \hyperlink{cite.blackwell1965}{1965}).
+\end{proof}
+
+\begin{theorem}[Veto duality]\label{thm:V}
+In any equilibrium:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+\item if the path from $(1,\ell)$ cuts at $\ell$ and never hikes again, then $(1-\delta)\dx(\ell)\le 1/x$;
+\item if the path from $(0,p)$ hikes at $p$ and never cuts again, then $(1-\delta)\dx(p)\ge 1/y$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Apply (V) to the hawk at $q=1$ and to the dove at $q=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:V}
+If $y<y_F$, no hike is permanent: every hike is followed by a cut with positive probability. If $\dx>0$ and $x>x_F$, no equilibrium cuts and then never hikes.
+\end{corollary}
+
+\section{Extensions in the finite model}\label{sec:extensions}
+
+\subsection{Majority rules and the chair}
+
+\begin{theorem}[Pivots]\label{thm:M}
+Fix $N$ members with weights $\theta_{(1)}\le\dots\le\theta_{(N)}$ and a rule that changes the rate when at least $k>N/2$ members vote yes. An outcome map is an equilibrium of the $k$-rule iff it is an equilibrium of a two-member unanimity committee with dove $\theta_{(N-k+1)}$ and hawk $\theta_{(k)}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:lin}, $g_j = c(w_j\alpha-\gamma)$ with $\alpha,\gamma$ common to all members. If $\alpha>0$, the members who want the high rate form an upper set in the weights, so at least $k$ say yes to a hike iff $\theta_{(N-k+1)}$ does, and at least $k$ say yes to a cut iff $\theta_{(k)}$ does. If $\alpha<0$ the roles swap; if $\alpha=0$ all vote alike. Values depend only on the map, so the equilibrium sets coincide.
+\end{proof}
+
+\begin{corollary}[Who is pivotal]\label{cor:M}
+\begin{enumerate}[leftmargin=1.8em]
+\item Odd $N$, simple majority: one pivot, the median, so no $S$ state and no freeze.
+\item Even $N$, simple majority: the pivots are the two middle members, and the freeze survives whenever their weights are far enough apart.
+\item Even $N$ with a chair who breaks ties: the committee is equivalent to $\theta_{(N/2+1)}$ ruling alone if the chair is in the upper half and to $\theta_{(N/2)}$ if in the lower half, so there is no freeze.
+\item Supermajorities and unanimity: the pivots $\theta_{(N-k+1)}$ and $\theta_{(k)}$ move apart as $k$ rises.
+\end{enumerate}
+\end{corollary}
+\noindent The institutional message is that odd committees, or even committees with a casting vote, remove the freeze, while even committees without one, supermajorities and unanimity keep it.
+
+\subsection{Gradual rates}
+
+Let the rate take values $0 = r_0<\dots<r_n = 1$, with transitions affine in the rate, $P_r = (1-r)P_0 + rP_1$, flow cost $C(r)$ strictly increasing, and unanimity for any change: a move from the current rate to another grid rate (any other rate, or only an adjacent one when moves are one notch at a time) passes if both members weakly prefer it to the current rate, and if several moves pass, a designated member picks among them. As before, $X_r = (I-\delta P_r)^{-1}h$ is discounted harm under the constant rate $r$. Under (M), (D) and (H), $r\mapsto X_r(\pi)$ is smooth and strictly decreasing, so there are $0<\underline m\le \overline m$ with $\underline m\le (X_r-X_{r'})(\pi)/(r'-r)\le \overline m$.
+
+\begin{theorem}[Gradualism]\label{thm:G}
+Under (M), (D) and (H):
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+\item $F$ is an equilibrium iff $y<y_G$ and $x>x_G$, where $y_G$ and $x_G$ are the minimum and maximum over pairs $r<r'$ (all pairs, or adjacent pairs if moves are one notch at a time) and states $\pi$ of $[C(r')-C(r)]/[c(1-\delta)(X_r-X_{r'})(\pi)]$.
+\item If $C(r) = cr$, then $y_G\ge 1/((1-\delta)\overline m)$ and $x_G\le 1/((1-\delta)\underline m)$ on every grid: the freeze region contains a fixed rectangle however fine the grid.
+\item If $C'(0) = 0$, then $y_G\to0$ as the first step shrinks: on fine grids every dove agrees to a small first hike. For convex $C$ the freeze survives refinement iff $C'(0)>0$.
+\item No equilibrium ever cuts from the top rate if $x>\max_{\pi,\,r<1}[C(1)-C(r)]/[c\,\delta(1-r)D_1(\pi)]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Under $F$ every move is permanent; an upward move is blocked iff the dove refuses and a downward one iff the hawk refuses. (b) and (c) follow from the bounds on $X_r$ and the Cauchy mean value theorem. (d) is Theorem~\ref{thm:PD} with ``stay at the top'' in place of ``hike'': a low-rate period at rate $r$ adds harm $\delta(1-r)D_1$ and saves cost $C(1)-C(r)$.
+\end{proof}
+\noindent In a three-level example (rates $0,\tfrac12,1$, the core's transitions at the two ends and the parameters of Figure~\ref{fig:core}) the freeze survives with linear cost. With cost $r^2$ it gives way to a ratchet: the unique equilibrium for strong hawks moves from the low rate to the middle one at the first high-inflation state and never cuts back. Gradual moves thus remove the freeze only when the first step is cheap, and then replace it with a one-way ratchet rather than a responsive policy. When moves to any level are allowed, the bound in (d) is exact with linear cost in that example (both sides equal $6.02$), and with quadratic cost it is $1.5$ times the true value if the hawk picks among the passing moves ($9.03$ against $6.02$) and about twice the true value if the dove picks ($4.52$). When moves are one notch at a time the bound is not tight: the true values are $3.42$ and $4.52$.
+
+\section{A Gaussian model on the real line}\label{sec:gauss}
+
+\subsection{Set-up and the first consequences}
+
+Inflation follows $\pi' = \rho\pi + 0.6 - r + \varepsilon$ with $\varepsilon\sim N(0,1)$ and $\rho = 0.8$, so the mean of inflation is $\bar\pi_0 = 3$ at the low rate and $\bar\pi_1 = -2$ at the high rate, with stationary standard deviation $1/\sqrt{1-\rho^2} = 5/3$. Flow loss is $\theta_j\pi^2 + c\,r$ with $c=3$ and $\delta = 0.97$. The dove's weight is $\theta_D = 0.2$, so $y = 1/15$, and $x = \theta_H/3$. Strategies are Borel outcome maps on $\{0,1\}\times\R$.
+
+Losses are unbounded, so we work in the weighted sup norm with weight $k_0+\pi^2$. Since $\delta\rho^2<1$, for large $k_0$ every policy operator is a contraction in that norm, every policy has finite loss, and Lemma~\ref{lem:DP}, the veto bounds (V) and Theorem~\ref{thm:V} carry over to $\R$ (\hyperlink{cite.wessels1977}{Wessels}, \hyperlink{cite.wessels1977}{1977}; \hyperlink{cite.hll1999}{Hern{\'a}ndez-Lerma and Lasserre}, \hyperlink{cite.hll1999}{1999}).
+
+\begin{lemma}[Closed form]\label{lem:Delta}
+$\dx(\pi) = X_0(\pi)-X_1(\pi)$ is affine and increasing: $\dx(\pi) = A + B\pi$ with $A = 135.2095$ and $B = 18.2715$. Its zero is at $-7.400$.
+\end{lemma}
+\begin{proof}
+Under a constant rate $r$, $\pi_t = \rho^t\pi + \bar\pi_r(1-\rho^t) + $ noise whose variance does not depend on $r$, so the noise cancels in $X_0-X_1$.
+\end{proof}
+
+\begin{corollary}[Some hike is always approved]\label{cor:T1}
+For every $\theta_H>\theta_D>0$ there is no Borel Markov equilibrium without hike states.
+\end{corollary}
+\begin{proof}
+In an equilibrium without hikes every cut is permanent, so by Theorem~\ref{thm:V}(a) every cut state has $(1-\delta)\dx\le 1/x$. A hike at $p$ followed by the equilibrium keeps the rate high until the first cut and low afterwards, and at the cut state $(1-\delta)\dx\le1/x$, so the gain from hiking of a member with weight $w\in\{y,x\}$ is at least $w\dx(p) - w/((1-\delta)x) - 1/(1-\delta)$. Lemma~\ref{lem:Delta} makes this positive for both members for large $p$, so both vote to hike there.
+\end{proof}
+
+So the frozen outcome of the core cannot occur here. On a grid truncated at six stationary standard deviations the strong-hawk equilibrium looks like ``never hike''; on the real line it is ``hike only in the far tail''.
+
+\subsection{Structure of every equilibrium}
+
+For member $j$ with weight $w_j$, let $V_j(q,\cdot)$ be its equilibrium loss per unit of $c$ and
+\[
+g_j(\pi) = \delta\bigl(P_0V_j(0,\cdot) - P_1V_j(1,\cdot)\bigr)(\pi) - 1
+\]
+its gain from the high rate. The hike set from status quo $0$ and the cut set from status quo $1$ are
+\[
+\mathcal{E}_0 = \{\min(g_H,g_D)\ge0\},\qquad \mathcal{E}_1 = \{\max(g_H,g_D)\le0\}.
+\]
+
+\begin{lemma}[Outcome and consent sets]\label{lem:EU}
+In every equilibrium, $V_j$ is the value of $j$'s MDP in which the rate may move $0\to1$ on $\mathcal{E}_0$ and $1\to0$ on $\mathcal{E}_1$. If the other member provably votes to change on a set $I$, then $V_j$ is at most the value of the MDP with switching set $I$; with $I=\emptyset$ this is (V).
+\end{lemma}
+
+\begin{lemma}[Analyticity and null sets]\label{lem:AN}
+In every equilibrium, $g_H$ and $g_D$ are real-analytic. For $t\ge1$, $\pi_t$ has a density under every policy, so equilibria that differ on a null set have the same gains, and the same values outside that set.
+\end{lemma}
+\begin{proof}
+The veto bound gives $0\le V_j\le w_jX_q + q/(1-\delta)$, of quadratic growth. Writing $\phi(z-u) = \phi(z)e^{uz-u^2/2}$ shows that $P_rf$ extends to an entire function of $\pi$ for any $f$ of quadratic growth.
+\end{proof}
+
+\begin{lemma}[Tails]\label{lem:T}
+In every equilibrium and for every hawk weight $x>y$, both members strictly prefer the hike at every $\pi\ge150.95$ and the cut at every $\pi\le-54.875$.
+\end{lemma}
+\noindent For the choice that the lemma asserts we bound the member's continuation loss from above by the veto bound (V), and for the other choice from below by a bound that holds for every adapted policy and uses only the first two moments of $\pi_t$. The resulting lower bound on the gain from the hike increases with the member's weight wherever it is positive, so it is enough to check it at the dove's weight, and the bound for the cut is positive at every weight once the factor that multiplies the weight is nonnegative, which is what we check. For $\pi\ge167$ and $\pi\le-85$ the difference is bounded by a function linear in $|\pi|$ with the right sign, which gives the lemma there by hand. On $[150.95,167]$ and $[-85,-54.875]$ the lower bound is convex in $\pi$ and the upper bound is a convex quadratic, so on each cell of a mesh the difference is at least the tangent of the first at an end point minus the chord of the second, a linear function. We evaluate its two end values on every cell of a mesh of width $0.05$ (hike side) and $0.025$ (cut side) in floating-point arithmetic; the smallest values are $0.117$ and $0.079$. By hand alone, the lemma holds with $167$ and $-85$ in place of the two constants.
+
+\begin{theorem}[Finite structure]\label{thm:S}
+In every equilibrium, after removing null sets,
+\[
+\mathcal{E}_0 = [150.95,\infty)\cup I_1\cup\dots\cup I_k,\qquad \mathcal{E}_1 = (-\infty,-54.875]\cup J_1\cup\dots\cup J_n,
+\]
+with finitely many closed intervals $I_i$, $J_i$ inside the box $[-54.875, 150.95]$. Each finite endpoint is a zero of one member's gain.
+\end{theorem}
+\begin{proof}
+On the compact box each gain is real-analytic and not identically zero, so it has finitely many zeros; combine with Lemma~\ref{lem:T} and drop isolated points by Lemma~\ref{lem:AN}.
+\end{proof}
+
+An equilibrium is a \emph{cutoff pair} if $\mathcal{E}_0 = [a,\infty)$ and $\mathcal{E}_1 = (-\infty,b]$ with $b<a$. The problem of finding all equilibria is now finite-dimensional for each equilibrium, though we have no uniform bound on the number of components.
+
+\begin{lemma}[Gains are affine in the weight]\label{lem:R}
+Fix any policy $(\mathcal{E}_0,\mathcal{E}_1)$. Every member's value is $wX+Z$, with $X$ and $Z$ the policy's discounted inflation loss and rate count. Hence $g_w = w\alpha-\gamma$ with $\alpha = \delta(P_0X(0,\cdot)-P_1X(1,\cdot))$ and $\gamma = 1+\delta(P_1Z(1,\cdot)-P_0Z(0,\cdot))$ independent of $w$.
+\end{lemma}
+
+Lemma~\ref{lem:R} is the key to covering all hawk weights at once. Where $\alpha>0$ the dove binds a hike and the hawk binds a cut, as in Theorem~\ref{thm:A}. For a cutoff pair, the dove's indifference $y\alpha(a) = \gamma(a)$ involves only $(a,b)$, not $x$. So the dove's hike boundaries form a set in the $(b,a)$ plane that is the same for every hawk weight (in our computations a curve $b\mapsto a(b)$), and each cut boundary $b$ determines the unique hawk weight for which $(a(b),b)$ can be an equilibrium:
+\[
+x(b) = \frac{\gamma(b)}{\alpha(b)}.
+\]
+
+\subsection{The limit of an extreme hawk}
+
+When the hawk is extreme, cutting is an optimal stopping problem in which the hawk stops the high rate only where that does not raise expected harm. Let $\Psi = \delta P_1V$ with $V = \inf_{\nu\ge0}\E^{P_1}\delta^\nu\dx(\pi_\nu)$, the infimum over stopping times $\nu$, and $\Phi = \dx - \Psi$.
+
+\begin{proposition}[Stopping region]\label{prop:S}
+$\Phi(\pi)-\Phi(\pi')\ge B(1-\delta\rho)(\pi-\pi')$ for $\pi'<\pi$, with $B(1-\delta\rho) = 4.093$. So the loss-optimal stopping region $\{\Phi\le0\}$ is a half-line $(-\infty,c^*]$ with $c^*$ finite and below the zero of $\dx$.
+\end{proposition}
+\begin{proof}
+Under $P_1$, $\pi_t = \rho^t\pi + \xi_t$ with $\xi_t$ depending only on the shocks, so the class of stopping times does not depend on $\pi$, and for each stopping time $\E\delta^\nu\dx(\pi_\nu)$ is affine in $\pi$ with slope in $[0,B\delta\rho]$. Hence $\Psi$ has slope at most $B\delta\rho$ while $\dx$ has slope $B$.
+\end{proof}
+
+Numerically $c^* = -7.508118$, stable to all printed digits under refinement of the quadrature. On the curve of cutoff pairs, $x(b)\to\infty$ as $b$ decreases to the root $b_\infty$ of $\alpha(b)$, and we find $b_\infty = -7.50811771$, which agrees with $c^*$ to seven digits although the two are computed by different codes. At $b_\infty$ the hike threshold is $a(b_\infty) = 19.792855$. The gap to the threshold at which a permanent hike pays for the dove, $p_\infty = 19.9649$ (the root of $(1-\delta)\dx(p) = 1/y$), is the price of the small probability, about $0.006$ in discounted terms, of a later cut.
+
+\subsection{Cutoff equilibria for every hawk weight}
+
+\begin{proposition}[Cutoff equilibria; numerical]\label{prop:CE}
+Fix $\theta_D = 0.2$. The curve of cutoff pairs starts at $b_\infty = -7.5081$, where $x(b) = +\infty$, and ends at $b_d = 2.3056177$, where $a(b_d) = b_d$ and $x(b_d) = y$, the one-member problem. Along it, $\theta_H = 3x(b)$ falls from $+\infty$ to a minimum of $0.8064$ at $b\approx-3.12$, rises to a maximum of $0.8942$ at $b\approx-2.15$, and falls to $0.2$ at $b_d$. At every computed point the dove binds the hike ($\alpha(a)\ge 6.3$) and the hawk binds the cut ($\alpha(b)>0$); on a mesh of 11,843 pairs $(a,b)$, $\gamma(a)\ge0.39$, so the hawk never binds a hike; and the global vote conditions hold at the mesh points of $[-60,160]$, with Lemma~\ref{lem:T} beyond. For each $b$ the scan in $a$ finds a single hike threshold. For $b<b_\infty$ both members strictly prefer the cut at $b$ ($\alpha(b)<0<\gamma(b)$ at the dove's threshold), and for $b>b_d$ the dove strictly prefers the hike at every $a>b$, so the computation finds no cutoff pair outside the curve. The computed classification is:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+hawk weight $\theta_H$ & cutoff equilibria\\
+\midrule
+$\theta_H>0.8942$ & one, on the hawkish branch\\
+$0.8064<\theta_H<0.8942$ & three\\
+$0.2<\theta_H<0.8064$ & one, on the dovish branch\\
+\bottomrule
+\end{tabular}
+\end{center}
+with two at the fold values. Selected solutions:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+$\theta_H$ & hike threshold $a$ & cut threshold $b$\\
+\midrule
+$0.84$ (dovish branch) & $4.4948$ & $-1.6314$\\
+$1.2$ & $11.1959$ & $-4.2793$\\
+$10$ & $19.5232$ & $-7.0029$\\
+$100$ & $19.7746$ & $-7.4569$\\
+$\to\infty$ & $19.7929$ & $-7.5081$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\paragraph{Status of Proposition~\ref{prop:CE}.} The integral equations for each $(a,b)$ are solved on $\R$ by a Nyström method with panels broken at $a$ and $b$, not on a grid of states. The curve is computed at 491 mesh points, $b=-7.50,-7.48,\dots,2.30$. At each of them we bound the error in $\alpha$ and $\gamma$ at the two cutoffs with an a-posteriori argument in which quadrature, the supremum over $\pi$ and the far field are bounded rather than estimated, and rounding is budgeted under the standard model of floating-point arithmetic (Appendix~\ref{app:num}). The resulting error in the dove's gain at $a$ is at most $1.4\times10^{-7}$, and the error in $s=\alpha(b)/\gamma(b)=1/x(b)$, which locates the hawk's weight, is at most $4.7\times10^{-6}$. The arithmetic is floating point, not interval arithmetic, and the rounding budget assumes that the library functions are accurate to a few units in the last place. The other parts of the proposition are computed without an error bound. These are: that the hike threshold $a(b)$ is unique for each $b$; that there are no cutoff pairs with $b<b_\infty$ or $b>b_d$; the two ends of the curve, $b\in(b_\infty,-7.50)$, that is $\theta_H>631.6$, and $b\in(2.30,b_d)$; and the global vote conditions, which are sign checks on a mesh of width $0.01$ in $\pi$. At the mesh points more than $0.05$ away from the cutoffs, the margins of these sign checks are at least $0.025$ on the hawkish and middle branches and at least $0.0078$ on the dovish branch. Between mesh points, the monotonicity of $1/x(b)$ on each branch follows from a Taylor argument that needs a bound on $|s'''|$ for $s = 1/x$ of $44.3$ at worst; the values computed from the discrete solution are at most $7.64$, but we have not proved the bound between mesh points, and $s'$ and $s''$ at the mesh points are computed without an error bound. We call the proposition numerical for these reasons. It also says nothing about equilibria that are not cutoff pairs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_cutoffs.pdf}
+\caption{Cutoff equilibria of the Gaussian model against the hawk's weight (Proposition~\ref{prop:CE}). The committee hikes from the low rate when inflation is at or above $a$ and cuts from the high rate when it is at or below $b$. Between the two it keeps the status quo. In the shaded band three cutoff equilibria coexist. Dotted lines are the limits as $\theta_H\to\infty$.}\label{fig:cutoffs}
+\end{figure}
+
+\paragraph{The backfire.} Along the hawkish branch, which carries the single computed cutoff equilibrium for $\theta_H>0.894$, and along the dovish branch, a stronger hawk raises the hike threshold and lowers the cut threshold (Figure~\ref{fig:cutoffs}). The cut side is the direct effect: the hawk vetoes cuts unless inflation is deep in deflation. The hike side is the backfire. It is set by the dove, which anticipates that a stronger hawk will block the cut back and so treats each hike as closer to permanent. At $\theta_H = 1.2$ the committee hikes only above $11.2$; for a very strong hawk only above $19.8$, about ten stationary standard deviations above $\bar\pi_0 = 3$. The inaction band widens on both sides, and a committee with a strong hawk spends almost all its time at the low rate, with mean inflation $3$. A dove ruling alone would hike whenever inflation exceeded $2.31$. The fold between $0.806$ and $0.894$ is the continuous counterpart of the core's band of two equilibria: in it, a dovish cycle with frequent hikes coexists with the hawkish one.
+
+\subsection{Beyond cutoff equilibria}
+
+The remaining question is whether some equilibrium has several hike or cut intervals. We reduce it to a property of the gains at their zeros.
+
+\begin{proposition}[Transversality implies cutoffs]\label{prop:TR}
+Let $(\mathcal{E}_0,\mathcal{E}_1)$ be an equilibrium. If, for $w\in\{x,y\}$, every zero $\zeta$ of $g_w$ in the closed box $[-54.875,150.95]$ has $g_w'(\zeta)>0$, then $\mathcal{E}_0 = [a,\infty)$ and $\mathcal{E}_1 = (-\infty,b]$ for some $b\le a$, with $b<a$ unless both gains vanish at the same point, which requires $\alpha=\gamma=0$ there.
+\end{proposition}
+\begin{proof}
+Two adjacent zeros that are both strict up-crossings are impossible, so each gain has at most one zero $\zeta_w$ in the box. Lemma~\ref{lem:T} fixes the signs outside it, strictly. Then $\mathcal{E}_0 = [\max(\zeta_D,\zeta_H),\infty)$ and $\mathcal{E}_1 = (-\infty,\min(\zeta_D,\zeta_H)]$.
+\end{proof}
+
+The gains are Gaussian smoothings of a next-period function. Let $h_w(z) = \delta[V_w(0,z) - V_w(1,z-1)] - 1$ and $m = \rho\pi+0.6$. Because a hike shifts next inflation by exactly $-1$ under the same shock,
+\[
+g_w(\pi) = \int\phi(z-m)\,h_w(z)\,dz,\qquad g_w'(\pi) = \rho\,\E[\varepsilon\,h_w(m+\varepsilon)].\tag{1}
+\]
+
+\begin{lemma}[Variation diminishing]\label{lem:VD}
+For any policy and weight, the number of sign changes of $g_w$ on $\R$ is at most that of $h_w$.
+\end{lemma}
+\begin{proof}
+The kernel $\phi(z-0.6)e^{\rho\pi(z-0.6)}e^{-\rho^2\pi^2/2}$ is strictly totally positive of every order (\hyperlink{cite.karlin1968}{Karlin}, \hyperlink{cite.karlin1968}{1968}, ch.~5).
+\end{proof}
+
+\begin{lemma}[Jumps of $h$]\label{lem:J}
+In an equilibrium in which $\alpha>0$ at every boundary point, $V_D(0,\cdot)$ is continuous at the boundaries of $\mathcal{E}_0$ and $V_H(1,\cdot)$ at the boundaries of $\mathcal{E}_1$ (value matching). So $h_D$ jumps only at $z = \zeta+1$ for boundary points $\zeta$ of $\mathcal{E}_1$, by $\mp\delta(x-y)\alpha(\zeta)$, and $h_H$ only at boundary points of $\mathcal{E}_0$.
+\end{lemma}
+
+Single crossing of $h$ would settle the question through Lemma~\ref{lem:VD}, but it fails in equilibrium: at the cutoff equilibria with $b\in[1.14,1.80]$ ($\theta_H\in[0.244,0.313]$), $h_D$ changes sign three times, once at its Lemma~\ref{lem:J} jump, and these are still cutoff equilibria because the smoothing in (1) removes the dip. We also did not obtain a bound on $h'$ that holds for every policy and has the right sign. Transversality therefore has to use equilibrium information. We can do this when the committee is close to homogeneous.
+
+\begin{theorem}[A nearly homogeneous committee]\label{thm:H}
+Let $\eta = 4.8\times10^{-6}$. For every hawk weight with $x\in(y,y+\eta]$, that is $\theta_H\in(0.2,\,0.2+1.44\times10^{-5}]$, and every equilibrium, both gains satisfy $g_w'(\zeta)>0$ at every zero $\zeta$ in the box $[-54.875,150.95]$. Hence every equilibrium is a cutoff pair. The reduction to inequality ($\star$) below is proved; ($\star$) itself is checked cell by cell in floating-point arithmetic from the one-member gain $g^*$ and its slope, computed with the a-posteriori bounds of Appendix~\ref{app:num}, so this part is computer-assisted without interval arithmetic, and it uses that the reference policy below is the one-member optimum, which is computed, not proved. Combined with Proposition~\ref{prop:CE}, where $x(b)$ is strictly decreasing on $(2.30,b_d)$, at least $0.06681$ for $b\le2.30$, and no cutoff pair has $b\ge b_d$, the equilibrium is unique, with $b\in(2.30,b_d)$; this uniqueness is numerical, like Proposition~\ref{prop:CE}.
+\end{theorem}
+
+The proof perturbs from the one-member problem $\theta_H = \theta_D$. Let $V^*$ be the one-member value with weight $y$ and $g^*$ its gain. The reference policy is the cutoff $a=b=b_d$. We take it to be the one-member optimum on the following grounds. In the computation $g^*$ has a single zero in the box, at $b_d$, where it crosses upward. Outside the box the argument of Lemma~\ref{lem:T} gives the signs of $g^*$ once the loss of the reference policy is below the loss of keeping either rate forever; this comparison is computed, not proved (it holds at every node of the solver on $[-100,190]$, and $g^*$ keeps its sign on the mesh points of $[-100,-54.875]$ and $[150.95,190]$). The cutoff at $b_d$ then picks the minimizing rate everywhere, its value solves the one-member Bellman equation, and that equation has a unique fixed point in the weighted space.
+
+\begin{lemma}[Policy-uniform envelopes]\label{lem:H1}
+For every policy, $Q^-\le X\le Q^+$ with $Q^\pm(u) = A_2u^2\pm K_1|u| + B^\pm$, where $A_2 = 1/(1-\delta\rho^2) = 2.637131$, $K_1 = 2\delta A_2\rho\bar d/(1-\delta\rho) = 10.962929$ with $\bar d = 0.6$, $B^+ = 611.4689$ and $B^- = -396.5954$. Consequently $|\alpha(\pi)|\le a_1|\pi| + a_0$ with $a_1 = 21.1073$ and $a_0 = 1027.90$, and $Y(u) = 94.23|u| + 38522.2$ is a supersolution of $Y = (a_1|u|+a_0) + \delta\max_rP_rY$.
+\end{lemma}
+\begin{proof}
+Matching the coefficients of $u^2$, $|u|$ and $1$ shows that $Q^+$ is a supersolution and $Q^-$ a subsolution of $X = u^2+\delta P_\sigma X$ for every policy $\sigma$, using $(\rho u+d)^2\le\rho^2u^2+2\rho\bar d|u|+\bar d^2$, $(\rho u+d)^2\ge\rho^2u^2-2\rho\bar d|u|+0.16$ for the two intercepts $d\in\{0.6,-0.4\}$, and $\E|v+\varepsilon|\le|v|+\sqrt{2/\pi}$. The policy operator is monotone and a contraction in the weighted norm.
+\end{proof}
+
+\begin{lemma}[The dove is close to its own optimum]\label{lem:H2}
+In every equilibrium with $x>y$, $0\le V_D(q,z)-V^*(z)\le(x-y)\,Y(z)$.
+\end{lemma}
+\begin{proof}
+The lower bound is optimality of $V^*$. The dove's regret at a state, relative to the rate it prefers, is positive only when the hawk vetoes, and then it equals $|g_D|<(x-y)|\alpha|$, because $g_D-g_H = (y-x)\alpha$ by Lemma~\ref{lem:R}. So $V_D-V^*\le\delta P_{\sigma^*}(V_D-V^*) + (x-y)(a_1|z|+a_0)$ for the one-member optimal policy $\sigma^*$; iterate and use quadratic growth.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H}]
+By (1) and Lemma~\ref{lem:H2}, $|g_D-g^*|\le(x-y)\delta\E\hat Y(m+\varepsilon)$ and $|g_D'-g^{*\prime}|\le(x-y)\rho\delta\E[|\varepsilon|\hat Y(m+\varepsilon)]$, with $\hat Y(u) = \max(Y(u),Y(u-1))$. The hawk's gain is $g_D+(x-y)\alpha$, which adds the bounds of Lemma~\ref{lem:H1}. Call the totals $(x-y)C_0(\pi)$ and $(x-y)C_1(\pi)$. Every zero $\zeta$ of either gain then has $|g^*(\zeta)|\le(x-y)C_0(\zeta)$, so it suffices that
+\[
+|g^*(\pi)|>\eta C_0(\pi)\quad\text{or}\quad g^{*\prime}(\pi)>\eta C_1(\pi)\qquad\text{for every }\pi\text{ in the box.}\tag{$\star$}
+\]
+We compute $g^*$ and $g^{*\prime}$ at $a=b=b_d$ with the solver and the a-posteriori bound of Appendix~\ref{app:num}, which put the discretisation error on the box below $2\times10^{-9}$ and, with the rounding budget, the total below $4\times10^{-7}$, inside the $10^{-6}$ that we allow, and check ($\star$) cell by cell on 80,590 cells in floating-point arithmetic, using convexity of $C_0$, $C_1$ and of bounds on $|g^{*\prime}|$ and $|g^{*\prime\prime}|$ to cover each cell. The functions $C_0$ and $C_1$ are Gaussian integrals of the envelopes; we compute them by adaptive quadrature, whose error estimate is not a bound, on a grid of step $0.5$. The smallest slope is $\min g^{*\prime} = 0.1584$, and the binding cell gives $\eta = 4.808\times10^{-6}$ (pointwise, ($\star$) holds up to $6.4\times10^{-6}$; the difference is the price of the cell bounds). At $b_d$, $C_0 = 38{,}622$ and $C_1 = 24{,}657$.
+\end{proof}
+
+The range is small because the envelopes are uniform over policies: they bound $|\alpha(b_d)|$ by about $1{,}030$ (about $1{,}077$ in the linear form of Lemma~\ref{lem:H1}), against an actual value of $6.35$. Two routes would widen it. Certified super- and subsolutions for the extreme policies would narrow the envelope gap. A bootstrap would use the fact that Theorem~\ref{thm:H} already places every zero within about $1.2$ of $b_d$, so the policy is a cutoff outside a window, and replace the uniform envelopes with occupation-time bounds for that window. We leave both to future work.
+
+\begin{conjecture}[No multi-interval equilibria]\label{conj:multi}
+For every $\theta_H>\theta_D = 0.2$, every equilibrium of the Gaussian model is a cutoff pair. By Proposition~\ref{prop:TR} it is enough that in every equilibrium both gains cross zero upward at every zero in the box.
+\end{conjecture}
+\noindent Two pieces of evidence support it. At 99 cutoff equilibria spread along the whole curve, both gains have a single zero with slope at least $0.156$. And in 48 runs of the simultaneous best-response map from random policies with up to three hike and three cut intervals, at four hawk weights ($\theta_H = 0.84$, $1.2$, $10$ and $100$), every run reached single-interval policies: 36 runs ended at a fixed point on the curve, and the 12 runs at $\theta_H = 0.84$ had not converged after 60 steps but stayed within $2.2\times10^{-4}$ of the cutoff pair $(4.4948,-1.6314)$ of the curve. Neither rules out an unstable multi-interval equilibrium. In particular, for hawk weights in the range $(0.806,0.894)$ with three cutoff equilibria and on the hawkish branch above it, it is open whether there are equilibria that are not cutoff pairs; what is computed there is the classification of cutoff equilibria.
+
+\section{What we do not claim}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em]
+\item The Gaussian results are for one set of parameters ($\rho = 0.8$, intercepts $0.6$ and $-0.4$, unit shocks, $\delta = 0.97$, $c=3$, $\theta_D = 0.2$). Lemma~\ref{lem:R}, Theorem~\ref{thm:S} and Proposition~\ref{prop:TR} hold for any such parameters; the numbers do not. We do not calibrate to any central bank.
+\item Proposition~\ref{prop:CE} is a floating-point computation with a-posteriori error bounds at mesh points, not a computer-assisted proof: outward rounding is not used, the bounds cover the gains at the cutoffs only, and the behaviour between mesh points and outside the computed curve is estimated.
+\item That every equilibrium is a cutoff pair is shown only for $\theta_H\in(0.2,0.2+1.44\times10^{-5}]$, a perturbation of a homogeneous committee, with one inequality checked in floating-point arithmetic and the optimality of the one-member cutoff policy computed, not proved; uniqueness in that range uses Proposition~\ref{prop:CE} as well. The result does not cover the hawk weights at which the backfire is large.
+\item The rate is binary. Theorem~\ref{thm:G} shows that the freeze in the finite model survives gradual moves only if the first step costs something at the margin; we have no Gaussian analogue.
+\item Members are expected-loss minimizers with commonly known weights who vote sincerely between the two continuations. We do not model communication, reputation, or a chair with agenda power beyond a casting vote.
+\end{itemize}
+
+\section{Conclusion}
+
+A unanimity committee whose decisions move the state can respond less to inflation when one of its members cares more about inflation. In a two-state model the effect is a discontinuity: when the dove's weight is below a threshold of its own, past a hawkishness threshold no hike is ever approved from the low rate, and if the dove alone would respond to inflation, both members would rather let the dove decide. In a Gaussian model, in the cutoff equilibria that we compute for one set of parameters, it is a widening of the inaction band, with hikes pushed into the far tail of the inflation distribution. The institutional lessons are simple. Odd committees under simple majority, or even committees with a casting vote, have a single pivot and cannot freeze; unanimity and supermajorities keep the problem; and gradual moves help only if the first step is cheap, and even then produce a ratchet rather than a responsive policy. The main open problem is to prove that the Gaussian model has no equilibria with several hike or cut intervals for hawk weights outside a small neighbourhood of the dove's, for which Proposition~\ref{prop:TR} gives the target and Theorem~\ref{thm:H} a first step.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} The statements fall into four groups. \emph{Proved:} all results on the finite model, that is, Lemmas~\ref{lem:lin}, \ref{lem:three}, \ref{lem:O}, \ref{lem:struct}, \ref{lem:G}, \ref{lem:Hmin}, \ref{lem:PD}, \ref{lem:noD} and \ref{lem:DP}, Theorems~\ref{thm:A}, \ref{thm:classify}, \ref{thm:welfare}, \ref{thm:PD}, \ref{thm:Estar}, \ref{thm:C}, \ref{thm:V}, \ref{thm:M} and \ref{thm:G}, Corollaries~\ref{cor:paradox}, \ref{cor:V} and \ref{cor:M}, and Propositions~\ref{prop:feedback}, \ref{prop:CS} and \ref{prop:P1}; and in the Gaussian model Lemma~\ref{lem:Delta}, Corollary~\ref{cor:T1}, Lemmas~\ref{lem:EU}, \ref{lem:AN}, \ref{lem:R}, \ref{lem:VD}, \ref{lem:J}, \ref{lem:H1} and \ref{lem:H2}, Propositions~\ref{prop:S} and \ref{prop:TR}, the reduction of Theorem~\ref{thm:H} to inequality ($\star$), and Lemma~\ref{lem:T} and Theorem~\ref{thm:S} with the constants $167$ and $-85$. \emph{Computer-assisted, in floating-point arithmetic without interval arithmetic:} the constants $150.95$ and $-54.875$ of Lemma~\ref{lem:T}, and with them the box in Theorem~\ref{thm:S} and Proposition~\ref{prop:TR}; inequality ($\star$), on which the first part of Theorem~\ref{thm:H} rests together with the optimality of the reference policy listed below; and the error bounds at the 491 mesh points of the curve of cutoff pairs. \emph{Only computed:} Proposition~\ref{prop:CE} as a whole (the curve, the two folds, the counts one, three and one, and the table), the limits $c^*$ and $b_\infty$, the statement that the reference policy of Theorem~\ref{thm:H} is the one-member optimum, the uniqueness part of Theorem~\ref{thm:H}, the three sign changes of $h_D$, the three-level example after Theorem~\ref{thm:G}, the evidence for the conjecture, and the checks of proved statements on random draws. \emph{Conjecture:} Conjecture~\ref{conj:multi}.
+
+\textbf{Limits:} The limits are listed in Section~\ref{sec:limits}. In short: the two-state and finite-state results are theorems about a stylized model with a binary rate (or a grid of rates) and sincere voting between two continuations; the collapse and the welfare comparison need the conditions on the dove's weight and on the status quo stated in Corollary~\ref{cor:paradox} and Theorem~\ref{thm:welfare}; the Gaussian results are for one set of parameters and are not calibrated to any central bank; the classification of cutoff equilibria is a floating-point computation; and for hawk weights above $0.2+1.44\times10^{-5}$ it is not known whether there are equilibria that are not cutoff pairs.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/rate-committee-veto-fear}. Appendix~\ref{app:code} lists the programs by statement, and the file \texttt{code/README.md} gives the command and the run time of each.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{as2015}
+Vincent Anesi and Daniel~J. Seidmann.
+\newblock Bargaining in standing committees with an endogenous default.
+\newblock \emph{Review of Economic Studies}, 82\penalty0 (3):\penalty0
+  825--867, 2015.
+
+\bibitem{atkinson1997}
+Kendall~E. Atkinson.
+\newblock \emph{The Numerical Solution of Integral Equations of the Second
+  Kind}.
+\newblock Cambridge University Press, Cambridge, 1997.
+
+\bibitem{adhl2019}
+David Austen-Smith, Wioletta Dziuda, B{\aa}rd Harstad, and Antoine Loeper.
+\newblock Gridlock and inefficient policy instruments.
+\newblock \emph{Theoretical Economics}, 14\penalty0 (4):\penalty0 1483--1534,
+  2019.
+\newblock \doi{10.3982/TE3329}.
+
+\bibitem{azzimonti2011}
+Marina Azzimonti.
+\newblock Barriers to investment in polarized societies.
+\newblock \emph{American Economic Review}, 101\penalty0 (5):\penalty0
+  2182--2204, 2011.
+\newblock \doi{10.1257/aer.101.5.2182}.
+
+\bibitem{baron1996}
+David~P. Baron.
+\newblock A dynamic theory of collective goods programs.
+\newblock \emph{American Political Science Review}, 90\penalty0 (2):\penalty0
+  316--330, 1996.
+
+\bibitem{bc2008}
+Marco Battaglini and Stephen Coate.
+\newblock A dynamic theory of public spending, taxation, and debt.
+\newblock \emph{American Economic Review}, 98\penalty0 (1):\penalty0 201--236,
+  2008.
+
+\bibitem{bnp2012}
+Marco Battaglini, Salvatore Nunnari, and Thomas~R. Palfrey.
+\newblock Legislative bargaining and the dynamics of public investment.
+\newblock \emph{American Political Science Review}, 106\penalty0 (2):\penalty0
+  407--429, 2012.
+\newblock \doi{10.1017/S0003055412000160}.
+
+\bibitem{blackwell1965}
+David Blackwell.
+\newblock Discounted dynamic programming.
+\newblock \emph{Annals of Mathematical Statistics}, 36\penalty0 (1):\penalty0
+  226--235, 1965.
+
+\bibitem{blinder2004}
+Alan~S. Blinder.
+\newblock \emph{The Quiet Revolution: Central Banking Goes Modern}.
+\newblock Yale University Press, New Haven, CT, 2004.
+
+\bibitem{bm2005}
+Alan~S. Blinder and John Morgan.
+\newblock Are two heads better than one? {M}onetary policy by committee.
+\newblock \emph{Journal of Money, Credit and Banking}, 37\penalty0
+  (5):\penalty0 789--811, 2005.
+
+\bibitem{bce2014}
+T.~Renee Bowen, Ying Chen, and H{\"u}lya Eraslan.
+\newblock Mandatory versus discretionary spending: The status quo effect.
+\newblock \emph{American Economic Review}, 104\penalty0 (10):\penalty0
+  2941--2974, 2014.
+
+\bibitem{bcez2017}
+T.~Renee Bowen, Ying Chen, H{\"u}lya Eraslan, and Jan Z{\'a}pal.
+\newblock Efficiency of flexible budgetary institutions.
+\newblock \emph{Journal of Economic Theory}, 167:\penalty0 148--176, 2017.
+\newblock \doi{10.1016/j.jet.2016.10.007}.
+
+\bibitem{brainard1967}
+William~C. Brainard.
+\newblock Uncertainty and the effectiveness of policy.
+\newblock \emph{American Economic Review}, 57\penalty0 (2):\penalty0 411--425,
+  1967.
+
+\bibitem{cmv2005}
+Henry~W. Chappell, Rob~Roy McGregor, and Todd~A. Vermilyea.
+\newblock \emph{Committee Decisions on Monetary Policy: Evidence from
+  Historical Records of the {Federal Open Market Committee}}.
+\newblock MIT Press, Cambridge, MA, 2005.
+
+\bibitem{dalbo2006}
+Ernesto Dal~B{\'o}.
+\newblock Committees with supermajority voting yield commitment with
+  flexibility.
+\newblock \emph{Journal of Public Economics}, 90\penalty0 (4--5):\penalty0
+  573--599, 2006.
+\newblock \doi{10.1016/j.jpubeco.2005.05.001}.
+
+\bibitem{df2011}
+Daniel Diermeier and Pohan Fong.
+\newblock Legislative bargaining with reconsideration.
+\newblock \emph{Quarterly Journal of Economics}, 126\penalty0 (2):\penalty0
+  947--985, 2011.
+
+\bibitem{dgg2000}
+Avinash Dixit, Gene~M. Grossman, and Faruk Gul.
+\newblock The dynamics of political compromise.
+\newblock \emph{Journal of Political Economy}, 108\penalty0 (3):\penalty0
+  531--568, 2000.
+
+\bibitem{dk2012}
+John Duggan and Tasos Kalandrakis.
+\newblock Dynamic legislative policy making.
+\newblock \emph{Journal of Economic Theory}, 147\penalty0 (5):\penalty0
+  1653--1688, 2012.
+
+\bibitem{dl2016}
+Wioletta Dziuda and Antoine Loeper.
+\newblock Dynamic collective choice with endogenous status quo.
+\newblock \emph{Journal of Political Economy}, 124\penalty0 (4):\penalty0
+  1148--1186, 2016.
+
+\bibitem{dl2018}
+Wioletta Dziuda and Antoine Loeper.
+\newblock Dynamic pivotal politics.
+\newblock \emph{American Political Science Review}, 112\penalty0 (3):\penalty0
+  580--601, 2018.
+
+\bibitem{emr2018}
+Sylvester Eijffinger, Ronald Mahieu, and Louis Raes.
+\newblock Inferring hawks and doves from voting records.
+\newblock \emph{European Journal of Political Economy}, 51:\penalty0 107--120,
+  2018.
+\newblock \doi{10.1016/j.ejpoleco.2017.03.004}.
+
+\bibitem{faust1996}
+Jon Faust.
+\newblock Whom can we trust to run the {Fed}? {T}heoretical support for the
+  founders' views.
+\newblock \emph{Journal of Monetary Economics}, 37\penalty0 (2--3):\penalty0
+  267--283, 1996.
+\newblock \doi{10.1016/0304-3932(96)01254-8}.
+
+\bibitem{gk2006}
+Petra Gerlach-Kristen.
+\newblock Monetary policy committees and interest rate setting.
+\newblock \emph{European Economic Review}, 50\penalty0 (2):\penalty0 487--507,
+  2006.
+
+\bibitem{hll1999}
+On{\'e}simo Hern{\'a}ndez-Lerma and Jean~B. Lasserre.
+\newblock \emph{Further Topics on Discrete-Time {Markov} Control Processes}.
+\newblock Springer, New York, 1999.
+
+\bibitem{higham2002}
+Nicholas~J. Higham.
+\newblock \emph{Accuracy and Stability of Numerical Algorithms}.
+\newblock SIAM, Philadelphia, 2nd edition, 2002.
+
+\bibitem{kl2002}
+Sham Kakade and John Langford.
+\newblock Approximately optimal approximate reinforcement learning.
+\newblock In \emph{Proceedings of the Nineteenth International Conference on
+  Machine Learning}, pages 267--274, 2002.
+
+\bibitem{kalandrakis2004}
+Anastassios Kalandrakis.
+\newblock A three-player dynamic majoritarian bargaining game.
+\newblock \emph{Journal of Economic Theory}, 116\penalty0 (2):\penalty0
+  294--322, 2004.
+
+\bibitem{karlin1968}
+Samuel Karlin.
+\newblock \emph{Total Positivity}, volume~I.
+\newblock Stanford University Press, Stanford, CA, 1968.
+
+\bibitem{krehbiel1998}
+Keith Krehbiel.
+\newblock \emph{Pivotal Politics: A Theory of {U.S.} Lawmaking}.
+\newblock University of Chicago Press, Chicago, 1998.
+
+\bibitem{montoro2007}
+Carlos Montoro.
+\newblock Monetary policy committees and interest rate smoothing.
+\newblock CEP Discussion Paper 780, Centre for Economic Performance, London
+  School of Economics, 2007.
+
+\bibitem{nunnari2021}
+Salvatore Nunnari.
+\newblock Dynamic legislative bargaining with veto power: Theory and
+  experiments.
+\newblock \emph{Games and Economic Behavior}, 126:\penalty0 186--230, 2021.
+
+\bibitem{piguillemriboni2015}
+Facundo Piguillem and Alessandro Riboni.
+\newblock Spending-biased legislators: Discipline through disagreement.
+\newblock \emph{Quarterly Journal of Economics}, 130\penalty0 (2):\penalty0
+  901--949, 2015.
+\newblock \doi{10.1093/qje/qjv011}.
+
+\bibitem{puterman2005}
+Martin~L. Puterman.
+\newblock \emph{Markov Decision Processes: Discrete Stochastic Dynamic
+  Programming}.
+\newblock Wiley, Hoboken, NJ, 2005.
+
+\bibitem{riboni2010}
+Alessandro Riboni.
+\newblock Committees as substitutes for commitment.
+\newblock \emph{International Economic Review}, 51\penalty0 (1):\penalty0
+  213--236, 2010.
+
+\bibitem{rrm2008}
+Alessandro Riboni and Francisco~J. Ruge-Murcia.
+\newblock The dynamic (in)efficiency of monetary policy by committee.
+\newblock \emph{Journal of Money, Credit and Banking}, 40\penalty0
+  (5):\penalty0 1001--1032, 2008.
+
+\bibitem{rrm2010}
+Alessandro Riboni and Francisco~J. Ruge-Murcia.
+\newblock Monetary policy by committee: Consensus, chairman dominance, or
+  simple majority?
+\newblock \emph{Quarterly Journal of Economics}, 125\penalty0 (1):\penalty0
+  363--416, 2010.
+
+\bibitem{rogoff1985}
+Kenneth Rogoff.
+\newblock The optimal degree of commitment to an intermediate monetary target.
+\newblock \emph{Quarterly Journal of Economics}, 100\penalty0 (4):\penalty0
+  1169--1189, 1985.
+
+\bibitem{rr1978}
+Thomas Romer and Howard Rosenthal.
+\newblock Political resource allocation, controlled agendas, and the status
+  quo.
+\newblock \emph{Public Choice}, 33\penalty0 (4):\penalty0 27--43, 1978.
+
+\bibitem{sibert2003}
+Anne Sibert.
+\newblock Monetary policy committees: Individual and collective reputations.
+\newblock \emph{Review of Economic Studies}, 70\penalty0 (3):\penalty0
+  649--665, 2003.
+
+\bibitem{strulovici2010}
+Bruno Strulovici.
+\newblock Learning while voting: Determinants of collective experimentation.
+\newblock \emph{Econometrica}, 78\penalty0 (3):\penalty0 933--971, 2010.
+\newblock \doi{10.3982/ECTA8011}.
+
+\bibitem{topkis1998}
+Donald~M. Topkis.
+\newblock \emph{Supermodularity and Complementarity}.
+\newblock Princeton University Press, Princeton, NJ, 1998.
+
+\bibitem{trefethen2019}
+Lloyd~N. Trefethen.
+\newblock \emph{Approximation Theory and Approximation Practice}.
+\newblock SIAM, Philadelphia, extended edition, 2019.
+
+\bibitem{tsebelis2002}
+George Tsebelis.
+\newblock \emph{Veto Players: How Political Institutions Work}.
+\newblock Princeton University Press, Princeton, NJ, 2002.
+
+\bibitem{wessels1977}
+Jaap Wessels.
+\newblock Markov programming by successive approximations with respect to
+  weighted supremum norms.
+\newblock \emph{Journal of Mathematical Analysis and Applications}, 58\penalty0
+  (2):\penalty0 326--335, 1977.
+
+\bibitem{woodford2003}
+Michael Woodford.
+\newblock Optimal interest-rate smoothing.
+\newblock \emph{Review of Economic Studies}, 70\penalty0 (4):\penalty0
+  861--886, 2003.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Numerical methods and validation}\label{app:num}
+
+\paragraph{Solver.} For a cutoff pair $(a,b)$, each value function solves $V_q = f_q+\delta T_qV$ on $\R$. We discretize on the box $[-260,330]$ with 8-point Gauss--Legendre panels of width $1$ on $[-190,230]$ and $2$ outside, broken at $a$ and $b$ so that every policy indicator is constant on each panel, and close the tails with the constant-rate closed forms. The Nyström interpolant $\tilde V$ extends the node values to every real $\pi$ (\hyperlink{cite.atkinson1997}{Atkinson}, \hyperlink{cite.atkinson1997}{1997}).
+
+\paragraph{A-posteriori bound.} The residual $R = f+\delta T\tilde V-\tilde V$ uses the exact operator on all of $\R$, so the tail closure is included. With the weight function $\omega(\pi) = 10^4+\pi^2+e^{-60}\cosh(\pi/2)$, the operator has modulus $\bar\beta\le0.9768566$, computed from convexity on a $10^{-3}$ mesh of $|\pi|\le450$ and an explicit bound beyond, so the error is at most $43.2\,\|R\|_\omega$. The quadrature error of the fine rule used to evaluate $R$ is bounded with Bernstein-ellipse estimates for analytic integrands, the supremum over $\pi$ with Chebyshev interpolation bounds on unit intervals, and the far field explicitly (\hyperlink{cite.trefethen2019}{Trefethen}, \hyperlink{cite.trefethen2019}{2019}, Thms.~8.2 and 19.3); one truncation term, for the mass more than forty standard deviations from the mean, is set to a constant of negligible size and not derived. The bound takes as exact the library normal density and distribution function, the Gauss--Legendre nodes and weights, and the floating-point evaluation of the modulus and of the Chebyshev coefficients. Rounding is budgeted with the relative error $\gamma_N = Nu/(1-Nu)$ for sums of nonnegative terms (\hyperlink{cite.higham2002}{Higham}, \hyperlink{cite.higham2002}{2002}, eq.~3.4), assuming that the library exponential and error functions are accurate to a few units in the last place. The budget uses the constants $1.801$ and $3.640\times10^{-3}$ for $\sup X/\omega$ and $\sup Z/\omega$, which are above the policy-uniform bounds $1.739$ and $3.333\times10^{-3}$ that follow from Lemma~\ref{lem:H1}. Over the 491 mesh points of the curve, the errors at the cutoffs are at most $1.96\times10^{-6}$ in $\alpha$ and $3.95\times10^{-9}$ in $\gamma$, and the error in $s = \alpha(b)/\gamma(b)$ is at most $4.7\times10^{-6}$.
+
+\paragraph{Between mesh points.} At each mesh point we compute $s'$, $s''$ and $s'''$ from five-point stencils of the discrete solution with step $10^{-3}$; these differences carry no error bound. On an interval of width $\ell_i$ where $s'$ has the same sign at both ends, $s'$ keeps its sign if $|s'(b_e)|>|s''(b_e)|\ell_i+\tfrac12M_3\ell_i^2$ at one end, with $M_3 = \sup|s'''|$. The resulting requirement is $M_3<44.3$ at worst, against computed values of at most $7.64$; at the two folds one order up gives $M_3<144$ and $M_3<79$. At the 15 points where the number of panels changes inside a stencil, we freeze the counts on each side and split the interval; the requirement there is at least $869$ against $|s'''|\le7.4$.
+
+\paragraph{The one-member gain.} For Theorem~\ref{thm:H} the same solver at $a=b=b_d$ gives a weighted error of about $10^{-13}$ in $X$ and $10^{-16}$ in $Z$ (the saved run prints $9.1\times10^{-14}$ and $1.3\times10^{-16}$). By (1), the error in the slope is at most $\rho\delta\,\|V^*-\tilde V\|_\omega\,\E\bigl[|\varepsilon|\,\bigl(\omega(m+\varepsilon)+\omega(m-1+\varepsilon)\bigr)\bigr]$, with $\varepsilon$ a standard normal shock and $m=\rho\pi+0.6$, which on the box is below $2\times10^{-10}$ for the discretisation error and below $2.1\times10^{-7}$ with the rounding budget, inside the allowance of $10^{-6}$. The slope $g^{*\prime}$ is computed from the exact kernel derivative and agrees with a central difference at $b_d$ to eight digits ($0.16338726$).
+
+\section{Code}\label{app:code}
+
+The programs are in Python (version 3.11.0, with NumPy 2.4.2, SciPy 1.17.1, SymPy 1.14.0 and matplotlib 3.11.0) and are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}, with the outputs of the runs behind the numbers of this paper. The file \texttt{code/README.md} gives the command, the run time and the output file of every program. By statement:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]\raggedright
+\item Two-state core (Lemma~\ref{lem:struct}, Theorem~\ref{thm:classify}, Corollary~\ref{cor:paradox}, Theorem~\ref{thm:welfare}, Propositions~\ref{prop:feedback} and \ref{prop:CS}): \texttt{code2/core\_symbolic.py} (the closed forms, symbolically), \texttt{code2/classify.py} and \texttt{code2/closed.py} (enumeration of all outcome maps in exact rational arithmetic on random draws), \texttt{code2/checks.py}, \texttt{code2/uniq.py}, \texttt{code2/beta.py}, \texttt{code3/cstat.py}; Figure~\ref{fig:core}: \texttt{figures/fig.py}.
+\item General finite-state results (Theorems~\ref{thm:PD}, \ref{thm:Estar} and \ref{thm:C}, Proposition~\ref{prop:P1}, and the counterexamples with an interior target): \texttt{code4/estar.py}, \texttt{code4/tight.py}, \texttt{code4/tight\_detail.py}, \texttt{code5/patience.py}, \texttt{code6/qFRex.py}.
+\item Majority rules and gradual rates (Theorems~\ref{thm:M} and \ref{thm:G} and the three-level example): \texttt{code2/three.py}, \texttt{code3/gradual.py}, \texttt{code2/threelevel.py}, \texttt{code4/fixes.py}, \texttt{supplement/threelevel\_protocols.py}.
+\item Constants of the Gaussian model, Lemma~\ref{lem:T} and the limit of an extreme hawk: \texttt{code10/consts.py}, \texttt{code11/tails.py}, \texttt{supplement/tails\_cell.py}, \texttt{code11/cont.py}, \texttt{code13/binf.py}.
+\item Proposition~\ref{prop:CE}, the curve of cutoff pairs and the vote conditions: \texttt{code13/curve.py}, \texttt{code14/curvefast.py}, \texttt{code13/final.py}, \texttt{code14/final.py}, \texttt{code13/solvex.py}, \texttt{code14/solvex028.py}, \texttt{code14/hawkhike2.py}, \texttt{code15/beyond.py}, \texttt{code15/lowend.py}, \texttt{supplement/scan\_cover.py} (one hike threshold for each cut threshold; no cutoff pair beyond the two ends of the curve), \texttt{supplement/mesh\_summary.py} (the counts, error bounds and margins quoted in the text, from the saved outputs).
+\item Error bounds (Appendix~\ref{app:num}): \texttt{code14/validate2.py}, \texttt{code14/valrun.py}, \texttt{code14/valsum.py}, \texttt{code15/roundbud.py}; derivatives along the curve: \texttt{code15/deriv.py}, \texttt{code15/dersum.py}, \texttt{code16/deriv16.py}, \texttt{code16/dersum16.py}.
+\item Section~\ref{sec:gauss}, beyond cutoff equilibria (the sign changes of $h_D$, Theorem~\ref{thm:H} and the evidence for Conjecture~\ref{conj:multi}): \texttt{hsign/scan.py}, \texttt{hsign/check\_b15.py}, \texttt{code16/homog.py}, \texttt{code16/homog\_check.py}, \texttt{code16/val\_bd.py}, \texttt{supplement/homog\_pointwise.py}, \texttt{supplement/refpolicy\_check.py}, \texttt{code15/gslope15.py}, \texttt{code14/multistart.py}, \texttt{code14/mssum.py}; Figure~\ref{fig:cutoffs}: \texttt{figures/fig.py}.
+\end{itemize}
+{\raggedright\noindent The programs in \texttt{supplement} use their own solver for the Gaussian model, \texttt{supplement/solver2.py}.\par}
+
+\end{document}

@@ -1,0 +1,12 @@
+$ python homog_pointwise.py
+A2=2.637131 C1=10.962929 B+=611.4689 B-=-396.5954
+min of Q+ - (u^2 + d E Q+) = 4.8974 (>=0 needed);  min of (u^2 + d E Q-) - Q- = 5.4090 (>=0 needed)
+a1=21.1073 a0=1027.90 (a direct bound gives a0=1005.94); Y slope=94.2290 Y const=38522.2; with the rounded a1=21.11 the slope would have to be 94.2411
+sup of Q+/w, w=1e4+u^2+e^-60 cosh(u/2): 1.7388;  1/((1-d) 1e4) = 3.3333e-03
+at b_d: C0=38621.7 C1=24656.3; envelope bound on |alpha(b_d)| = 1030.0
+g*(b_d)=7.85e-12 (grid point 2.305618), g*'=0.16338726; alpha(b_d)=6.3540
+sign changes of g* on the box: 1; min g*' = 0.15835 at pi = 2.864; g* at the ends: -15.246, 39.781
+pointwise eta* = 6.4145e-06 at pi = 2.876 (|g*|/C0 = 2.358e-06, g*'/C1 = 6.415e-06)
+min over the box of g*'/C1 = 6.4145e-06 at pi = 2.88;  g*'(b_d)/C1(b_d) = 6.6266e-06
+set where |g*| <= eta C0 with eta=4.8e-6: [1.260, 3.466]  (distance from b_d: 1.046, 1.160)
+sup of delta E w(p')/w(p) on [-600,600] (exact expectation, mesh 5e-4): 0.9701940  (Appendix A: beta <= 0.9768566; 1/(1-0.9768566) = 43.21)

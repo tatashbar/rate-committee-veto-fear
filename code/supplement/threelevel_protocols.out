@@ -1,0 +1,64 @@
+$ python threelevel_protocols.py
+1/(delta min D1) = 6.0175438596491295
+cost r^1: bound of Theorem G(d) = 6.0175
+  notch hawk picks theta_D=1.0: largest theta_H with an equilibrium that cuts from the top rate: 3.421548458234838
+     theta_H=2.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 1, 1, 1, 2), (0, 1, 1, 0, 1, 2)]
+     theta_H=4.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 2, 1, 1, 2), (0, 1, 2, 0, 1, 2)]
+     theta_H=6.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=8.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=20.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=100.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+  notch dove picks theta_D=1.0: largest theta_H with an equilibrium that cuts from the top rate: 3.421548458234838
+     theta_H=2.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 1, 1, 1, 2), (0, 1, 1, 0, 1, 2)]
+     theta_H=4.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 2, 1, 1, 2), (0, 1, 2, 0, 1, 2)]
+     theta_H=6.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=8.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=20.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=100.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+  any   hawk picks theta_D=1.0: largest theta_H with an equilibrium that cuts from the top rate: 6.017543859656189
+     theta_H=2.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 2, 2, 2), (0, 1, 1, 0, 1, 2)]
+     theta_H=4.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 2, 2, 2), (0, 0, 2, 1, 1, 2), (0, 1, 2, 0, 1, 2)]
+     theta_H=6.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 2, 2, 2), (0, 1, 2, 0, 1, 2)]
+     theta_H=8.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=20.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=100.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+  any   dove picks theta_D=1.0: largest theta_H with an equilibrium that cuts from the top rate: 6.017543859656189
+     theta_H=2.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 2, 2, 2), (0, 1, 1, 0, 1, 2)]
+     theta_H=4.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 2, 2, 2), (0, 0, 2, 1, 1, 2), (0, 1, 2, 0, 1, 2)]
+     theta_H=6.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 2, 2, 2), (0, 1, 2, 0, 1, 2)]
+     theta_H=8.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=20.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+     theta_H=100.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 0, 1, 2)]
+cost r^2: bound of Theorem G(d) = 9.0263
+  notch hawk picks theta_D=1.0: largest theta_H with an equilibrium that cuts from the top rate: 4.521938357572117
+     theta_H=2.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 1, 1, 1, 2)]
+     theta_H=4.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 1, 1, 1, 2)]
+     theta_H=6.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=8.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=20.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=100.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+  notch dove picks theta_D=1.0: largest theta_H with an equilibrium that cuts from the top rate: 4.521938357572117
+     theta_H=2.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 1, 1, 1, 2)]
+     theta_H=4.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 1, 1, 1, 2)]
+     theta_H=6.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=8.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=20.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=100.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+  any   hawk picks theta_D=1.0: largest theta_H with an equilibrium that cuts from the top rate: 6.017543859656189
+     theta_H=2.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 1, 1, 2), (0, 0, 0, 2, 1, 2)]
+     theta_H=4.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 2, 1, 2), (0, 1, 1, 1, 1, 2)]
+     theta_H=6.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 2, 1, 2), (0, 1, 2, 1, 1, 2)]
+     theta_H=8.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=20.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=100.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+  any   dove picks theta_D=1.0: largest theta_H with an equilibrium that cuts from the top rate: 4.521938357572117
+     theta_H=2.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 0, 0, 1, 1, 2)]
+     theta_H=4.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 0, 1, 1, 2), (0, 1, 1, 1, 1, 2)]
+     theta_H=6.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=8.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=20.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+     theta_H=100.0: equilibria (rate chosen at (l,0),(l,1),(l,2),(h,0),(h,1),(h,2)): [(0, 1, 2, 1, 1, 2)]
+cost r^1, all pairs: y_G = 1.3537, x_G = 3.0146
+cost r^1, adjacent pairs: y_G = 1.3537, x_G = 3.0146
+cost r^2, all pairs: y_G = 0.6768, x_G = 4.5219
+cost r^2, adjacent pairs: y_G = 0.6768, x_G = 4.5219

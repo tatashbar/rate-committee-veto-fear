@@ -1,0 +1,32 @@
+$ python dersum16.py
+  -7.00 left  counts 31/27/36  M3_req    2493.8  local|s3|  0.055  ratio  45331.6  |frozen-straddling| in s',s'' 5.7e-09
+  -7.00 right counts 32/27/36  M3_req    2497.9  local|s3|  0.056  ratio  44415.6  |frozen-straddling| in s',s'' 1.1e-09
+  -6.00 left  counts 32/24/38  M3_req    2856.9  local|s3|  0.138  ratio  20637.2  |frozen-straddling| in s',s'' 2.5e-08
+  -6.00 right counts 33/24/38  M3_req    2868.6  local|s3|  0.140  ratio  20431.8  |frozen-straddling| in s',s'' 1.5e-08
+  -5.00 left  counts 33/20/41  M3_req    3783.3  local|s3|  0.214  ratio  17638.7  |frozen-straddling| in s',s'' 6.7e-08
+  -5.00 right counts 34/20/41  M3_req    3810.0  local|s3|  0.215  ratio  17718.9  |frozen-straddling| in s',s'' 2.7e-08
+  -4.56 left  counts 34/18/43  M3_req    4453.6  local|s3|  0.210  ratio  21214.9  |frozen-straddling| in s',s'' 9.9e-09
+  -4.56 right counts 34/17/43  M3_req    4488.2  local|s3|  0.208  ratio  21556.7  |frozen-straddling| in s',s'' 6.1e-08
+  -4.00 left  counts 34/15/45  M3_req    5490.7  local|s3|  1.192  ratio   4605.6  |frozen-straddling| in s',s'' 2.5e-08
+  -4.00 right counts 35/15/45  M3_req    5522.3  local|s3|  1.395  ratio   3957.5  |frozen-straddling| in s',s'' 6.6e-09
+  -3.74 left  counts 35/13/46  M3_req    5595.4  local|s3|  5.242  ratio   1067.3  |frozen-straddling| in s',s'' 2.3e-08
+  -3.74 right counts 35/13/47  M3_req    5556.2  local|s3|  5.611  ratio    990.3  |frozen-straddling| in s',s'' 9.9e-09
+  -3.46 left  counts 35/12/47  M3_req    4040.5  local|s3|  7.024  ratio    575.2  |frozen-straddling| in s',s'' 5.6e-09
+  -3.46 right counts 35/12/48  M3_req    3841.0  local|s3|  6.721  ratio    571.4  |frozen-straddling| in s',s'' 4.8e-08
+  -3.00 left  counts 35/10/49  M3_req    1060.5  local|s3|  7.172  ratio    147.9  |frozen-straddling| in s',s'' 7.2e-11
+  -3.00 right counts 36/10/49  M3_req    1237.9  local|s3|  7.370  ratio    168.0  |frozen-straddling| in s',s'' 1.3e-08
+  -2.00 left  counts 36/7/51   M3_req     869.1  local|s3|  0.048  ratio  18116.2  |frozen-straddling| in s',s'' 5.3e-08
+  -2.00 right counts 37/7/51   M3_req    1002.2  local|s3|  0.102  ratio   9857.2  |frozen-straddling| in s',s'' 3.7e-09
+  -1.00 left  counts 37/5/52   M3_req    6606.7  local|s3|  0.542  ratio  12189.4  |frozen-straddling| in s',s'' 6.7e-08
+  -1.00 right counts 38/5/52   M3_req    6697.0  local|s3|  0.535  ratio  12524.4  |frozen-straddling| in s',s'' 2.7e-09
+   0.00 left  counts 38/4/52   M3_req   10090.5  local|s3|  0.756  ratio  13349.6  |frozen-straddling| in s',s'' 2.6e-07
+   0.00 right counts 39/4/52   M3_req   10134.7  local|s3|  0.755  ratio  13420.3  |frozen-straddling| in s',s'' 2.6e-08
+   0.10 left  counts 39/4/52   M3_req   10299.0  local|s3|  0.724  ratio  14228.7  |frozen-straddling| in s',s'' 1.5e-07
+   0.10 right counts 39/3/52   M3_req   10337.0  local|s3|  0.707  ratio  14616.2  |frozen-straddling| in s',s'' 2.1e-07
+   1.00 left  counts 39/2/53   M3_req   12637.6  local|s3|  3.435  ratio   3678.6  |frozen-straddling| in s',s'' 4.2e-07
+   1.00 right counts 40/2/53   M3_req   12769.6  local|s3|  3.389  ratio   3768.1  |frozen-straddling| in s',s'' 2.8e-07
+   1.40 left  counts 40/2/53   M3_req   16109.2  local|s3|  0.336  ratio  48013.8  |frozen-straddling| in s',s'' 6.5e-08
+   1.40 right counts 40/1/53   M3_req   16309.1  local|s3|  0.169  ratio  96664.2  |frozen-straddling| in s',s'' 4.7e-08
+   2.00 left  counts 40/1/53   M3_req   21589.9  local|s3|  1.107  ratio  19501.3  |frozen-straddling| in s',s'' 2.1e-07
+   2.00 right counts 41/1/53   M3_req   21744.1  local|s3|  1.085  ratio  20048.3  |frozen-straddling| in s',s'' 1.8e-07
+min ratio 147.86268061147587  min req 869.1056812299074

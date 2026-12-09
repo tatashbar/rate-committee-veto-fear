@@ -1,0 +1,3 @@
+$ python patience.py
+{'maps': 47280} min ratio lhs/rhs 1.0840959242336123
+{'chains': 600, 'XD_mono': np.int64(600), 'fail_upper': np.int64(0), 'fail_nonupper': np.int64(38), 'maps': 10416, 'maps_mono': np.int64(3086), 'mono_dec': np.int64(3048), 'nonmono_dec': np.int64(7253)}
